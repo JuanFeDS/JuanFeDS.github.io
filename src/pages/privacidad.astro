@@ -1,0 +1,73 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+
+const actualizacion = "28 de noviembre de 2026";
+
+const secciones = [
+  {
+    titulo: "🍪 Cookies y analítica",
+    parrafos: [
+      "Este sitio no usa cookies, no tiene formularios y no incluye herramientas de analítica ni de publicidad. No te pido datos personales y no hay cuentas de usuario.",
+    ],
+  },
+  {
+    titulo: "💾 Lo que se guarda en tu navegador",
+    parrafos: [
+      "Si cambias entre modo claro y oscuro, el sitio guarda esa preferencia en el almacenamiento local de tu navegador (localStorage, clave «theme»). Se queda en tu equipo, no se envía a ningún servidor y puedes borrarla cuando quieras desde los ajustes del navegador.",
+    ],
+  },
+  {
+    titulo: "🌐 Hosting",
+    parrafos: [
+      "El sitio se aloja en GitHub Pages. Como cualquier servidor web, GitHub puede registrar datos técnicos de cada visita (como la dirección IP y el navegador) por seguridad y funcionamiento. Yo no tengo acceso a esos registros. Puedes consultar cómo los trata GitHub en su declaración de privacidad.",
+    ],
+  },
+  {
+    titulo: "🔗 Enlaces a otros sitios",
+    parrafos: [
+      "El sitio enlaza a GitHub, LinkedIn, X, Instagram y a otras páginas externas. Al entrar en ellas aplican sus propias políticas de privacidad, sobre las que no tengo control.",
+    ],
+  },
+  {
+    titulo: "✉️ Contacto",
+    parrafos: [
+      "Si tienes preguntas sobre esta política, escríbeme por LinkedIn o GitHub.",
+    ],
+  },
+  {
+    titulo: "🔄 Cambios",
+    parrafos: [
+      "Si algún día el sitio empieza a usar analítica, comentarios, newsletter u otra herramienta que trate datos, actualizaré esta página antes de activarla.",
+    ],
+  },
+];
+---
+
+<PageLayout
+  title="Política de privacidad"
+  description="Qué datos recoge juanfeds.com: ninguno propio. Sin cookies, sin analítica y sin formularios."
+>
+  <div class="mx-auto max-w-3xl px-6 py-16">
+    <p class="mb-2 text-sm font-medium text-marca-texto">Legal</p>
+    <h1 class="text-4xl font-bold md:text-5xl font-titulares text-texto-principal">
+      Política de privacidad
+    </h1>
+    <p class="mt-6 text-lg leading-relaxed text-texto-secundario">
+      La versión corta: este sitio no recoge tus datos. Aquí va el detalle.
+    </p>
+    <p class="mt-2 text-sm text-texto-secundario">Última actualización: {actualizacion}</p>
+
+    <div class="mt-12 flex flex-col gap-10">
+      {secciones.map(({ titulo, parrafos }) => (
+        <section>
+          <h2 class="mb-3 text-xs font-bold uppercase tracking-widest text-texto-secundario">
+            {titulo}
+          </h2>
+          {parrafos.map((texto) => (
+            <p class="text-base leading-relaxed text-texto-secundario">{texto}</p>
+          ))}
+        </section>
+      ))}
+    </div>
+  </div>
+</PageLayout>
