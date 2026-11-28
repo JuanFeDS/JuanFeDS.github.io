@@ -1,0 +1,39 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+import Matraz404 from "../components/illustrations/matraz-404.astro";
+
+const destinos = [
+  { href: "/", etiqueta: "🏠 Inicio" },
+  { href: "/projects/", etiqueta: "🧪 Proyectos" },
+  { href: "/blog/", etiqueta: "✍️ Blog" },
+  { href: "/about/", etiqueta: "👋 Sobre mí" },
+];
+---
+
+<PageLayout
+  title="Página no encontrada"
+  description="La página que buscas no existe o cambió de lugar."
+>
+  <div class="mx-auto flex min-h-[calc(100svh-265px)] max-w-3xl flex-col justify-center px-6 py-4 text-center">
+    <p class="text-sm font-medium text-marca-texto">Error 404</p>
+    <div class="mx-auto mt-2 w-full max-w-md">
+      <Matraz404 />
+    </div>
+    <h1 class="mt-4 text-2xl font-titulares font-bold text-texto-principal md:text-3xl">
+      Este experimento no salió como esperaba 🧪
+    </h1>
+    <p class="mx-auto mt-2 max-w-md text-base leading-relaxed text-texto-secundario">
+      La página que buscas no existe o cambió de lugar. Prueba con alguno de estos caminos.
+    </p>
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      {destinos.map(({ href, etiqueta }) => (
+        <a
+          href={href}
+          class="rounded-full px-5 py-2.5 text-sm font-medium transition-opacity hover:opacity-80 bg-fondo-superficie border border-borde-suave text-texto-principal"
+        >
+          {etiqueta}
+        </a>
+      ))}
+    </div>
+  </div>
+</PageLayout>

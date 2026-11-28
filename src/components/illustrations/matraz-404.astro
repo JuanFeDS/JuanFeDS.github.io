@@ -1,0 +1,112 @@
+<svg class="art" viewBox="0 0 480 290" role="img" aria-label="Un matraz de laboratorio entre un 4 y otro 4; de su cuello sale una burbuja con un signo de interrogación, una gráfica de línea se corta en el aire y una lupa busca sin encontrar nada." xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="matraz-interior">
+      <path d="M222 70 H258 V125 L318 232 Q326 250 306 250 H174 Q154 250 162 232 L222 125 Z" />
+    </clipPath>
+  </defs>
+
+  <g font-family="var(--marca-tipografia-familia-titulares, inherit)" font-weight="800" font-size="190" fill="var(--marca-texto-tenue)" opacity="0.16" text-anchor="middle">
+    <text x="78" y="238">4</text>
+    <text x="402" y="238">4</text>
+  </g>
+
+  <path d="M30 252 H450" stroke="var(--marca-borde-fuerte)" stroke-width="3" stroke-linecap="round" />
+
+  <g clip-path="url(#matraz-interior)">
+    <rect x="150" y="186" width="190" height="70" fill="var(--marca-marca-sobre-fuerte)" opacity="0.85" />
+    <path class="ola" d="M130 186 q15 -9 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 V200 H130 Z" fill="var(--marca-marca-sobre-fuerte)" />
+    <circle class="burbuja b1" cx="214" cy="236" r="5" fill="var(--marca-marca-suave)" />
+    <circle class="burbuja b2" cx="244" cy="240" r="3.5" fill="var(--marca-marca-suave)" />
+    <circle class="burbuja b3" cx="270" cy="234" r="4.5" fill="var(--marca-marca-suave)" />
+  </g>
+
+  <path d="M222 70 H258 V125 L318 232 Q326 250 306 250 H174 Q154 250 162 232 L222 125 Z" fill="color-mix(in oklch, var(--marca-marca-sobre-fuerte) 10%, transparent)" stroke="var(--marca-texto-secundario)" stroke-width="4" stroke-linejoin="round" />
+  <rect x="214" y="62" width="52" height="10" rx="5" fill="var(--marca-texto-secundario)" />
+
+  <g class="pregunta">
+    <circle cx="240" cy="30" r="24" fill="var(--marca-violeta-600)" />
+    <path d="M230 24 q0 -10 10 -10 q10 0 10 9 q0 6 -7 9 q-3 2 -3 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="240" cy="46" r="2.6" fill="#fff" />
+  </g>
+  <circle cx="243" cy="58" r="3" fill="var(--marca-violeta-600)" opacity="0.6" />
+
+  <path d="M44 236 L70 214 L94 224 L122 188" fill="none" stroke="var(--marca-marca-sobre-fuerte)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="hilo" d="M122 188 L140 148" fill="none" stroke="var(--marca-texto-tenue)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 7" />
+  <circle class="punto" cx="142" cy="142" r="7" fill="var(--marca-violeta-600)" />
+  <circle cx="44" cy="236" r="4" fill="var(--marca-marca-sobre-fuerte)" />
+  <circle cx="70" cy="214" r="4" fill="var(--marca-marca-sobre-fuerte)" />
+  <circle cx="94" cy="224" r="4" fill="var(--marca-marca-sobre-fuerte)" />
+  <circle cx="122" cy="188" r="4" fill="var(--marca-marca-sobre-fuerte)" />
+
+  <g class="lupa">
+    <circle cx="366" cy="178" r="28" fill="color-mix(in oklch, var(--marca-marca-suave) 55%, transparent)" stroke="var(--marca-texto-secundario)" stroke-width="5" />
+    <path d="M356 168 q6 -8 16 -6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.7" />
+    <path d="M386 198 L412 228" stroke="var(--marca-texto-secundario)" stroke-width="9" stroke-linecap="round" />
+  </g>
+</svg>
+
+<style>
+  .art {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: clamp(100px, calc(100svh - 540px), 340px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ola {
+      animation: oleaje 3s ease-in-out infinite alternate;
+    }
+    .burbuja {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: subir 3.2s ease-in infinite;
+    }
+    .b2 { animation-delay: 1.1s; animation-duration: 2.6s; }
+    .b3 { animation-delay: 2s; animation-duration: 3.6s; }
+    .pregunta {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: flotar 3s ease-in-out infinite;
+    }
+    .punto {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulso 1.8s ease-in-out infinite;
+    }
+    .hilo {
+      animation: fluir 1.4s linear infinite;
+    }
+    .lupa {
+      transform-box: view-box;
+      transform-origin: 366px 178px;
+      animation: buscar 4s ease-in-out infinite;
+    }
+
+    @keyframes oleaje {
+      from { transform: translateX(-30px); }
+      to { transform: translateX(0); }
+    }
+    @keyframes subir {
+      0% { transform: translateY(0); opacity: 0; }
+      15% { opacity: 1; }
+      100% { transform: translateY(-48px); opacity: 0; }
+    }
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+    @keyframes pulso {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+    }
+    @keyframes fluir {
+      to { stroke-dashoffset: -9; }
+    }
+    @keyframes buscar {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-10px, -6px) rotate(-8deg); }
+      60% { transform: translate(8px, 4px) rotate(7deg); }
+    }
+  }
+</style>
