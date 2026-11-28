@@ -14,18 +14,18 @@ const destinos = [
   title="Página no encontrada"
   description="La página que buscas no existe o cambió de lugar."
 >
-  <div class="mx-auto max-w-3xl px-6 py-24 text-center">
+  <div class="mx-auto flex min-h-[calc(100svh-265px)] max-w-3xl flex-col justify-center px-6 py-4 text-center">
     <p class="text-sm font-medium text-marca-texto">Error 404</p>
-    <div class="mx-auto mt-4 max-w-md">
+    <div class="mx-auto mt-2 w-full max-w-md">
       <Matraz404 />
     </div>
-    <h1 class="mt-6 text-2xl font-titulares font-bold text-texto-principal md:text-3xl">
+    <h1 class="mt-4 text-2xl font-titulares font-bold text-texto-principal md:text-3xl">
       Este experimento no salió como esperaba 🧪
     </h1>
-    <p class="mx-auto mt-3 max-w-md text-base leading-relaxed text-texto-secundario">
+    <p class="mx-auto mt-2 max-w-md text-base leading-relaxed text-texto-secundario">
       La página que buscas no existe o cambió de lugar. Prueba con alguno de estos caminos.
     </p>
-    <div class="mt-10 flex flex-wrap justify-center gap-3">
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
       {destinos.map(({ href, etiqueta }) => (
         <a
           href={href}
