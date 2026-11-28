@@ -5,9 +5,22 @@ const actualizacion = "28 de noviembre de 2026";
 
 const secciones = [
   {
-    titulo: "🍪 Cookies y analítica",
+    titulo: "📊 Analítica (Google Analytics)",
     parrafos: [
-      "Este sitio no usa cookies, no tiene formularios y no incluye herramientas de analítica ni de publicidad. No te pido datos personales y no hay cuentas de usuario.",
+      "Uso Google Analytics 4 para saber de forma agregada cuántas personas visitan el sitio, qué páginas leen y de qué países o canales llegan. Google Analytics carga al abrir cualquier página y recoge datos como las páginas vistas, el tiempo de visita, el tipo de dispositivo, el navegador y la ubicación aproximada. Google trunca las direcciones IP antes de almacenarlas y yo no veo datos que te identifiquen personalmente.",
+      "Estos datos los procesa Google, que puede tratarlos en servidores fuera de Colombia y de tu país de residencia. Puedes consultar cómo lo hace en la política de privacidad de Google.",
+    ],
+  },
+  {
+    titulo: "🍪 Cookies",
+    parrafos: [
+      "Google Analytics guarda dos cookies propias en tu navegador («_ga» y «_ga_» seguida de un identificador) para distinguir visitas y sesiones. Caducan a los 2 años. El sitio no usa cookies de publicidad ni de seguimiento entre sitios, no tiene formularios, no te pide datos personales y no hay cuentas de usuario.",
+    ],
+  },
+  {
+    titulo: "🚫 Cómo desactivar la analítica",
+    parrafos: [
+      "Puedes impedir que Google Analytics te mida instalando el complemento oficial de inhabilitación de Google (tools.google.com/dlpage/gaoptout), bloqueando las cookies de este sitio en los ajustes de tu navegador o usando un bloqueador de rastreadores. El sitio sigue funcionando igual.",
     ],
   },
   {
@@ -37,7 +50,7 @@ const secciones = [
   {
     titulo: "🔄 Cambios",
     parrafos: [
-      "Si algún día el sitio empieza a usar analítica, comentarios, newsletter u otra herramienta que trate datos, actualizaré esta página antes de activarla.",
+      "Si el sitio empieza a usar comentarios, newsletter u otra herramienta que trate datos, actualizaré esta página antes de activarla.",
     ],
   },
 ];
@@ -45,7 +58,7 @@ const secciones = [
 
 <PageLayout
   title="Política de privacidad"
-  description="Qué datos recoge juanfeds.com: ninguno propio. Sin cookies, sin analítica y sin formularios."
+  description="Qué datos recoge juanfeds.com: analítica agregada con Google Analytics, sin publicidad ni formularios, y cómo desactivarla."
 >
   <div class="mx-auto max-w-3xl px-6 py-16">
     <p class="mb-2 text-sm font-medium text-marca-texto">Legal</p>
@@ -53,7 +66,7 @@ const secciones = [
       Política de privacidad
     </h1>
     <p class="mt-6 text-lg leading-relaxed text-texto-secundario">
-      La versión corta: este sitio no recoge tus datos. Aquí va el detalle.
+      La versión corta: el sitio mide las visitas de forma agregada con Google Analytics, no te pide datos personales y no tiene publicidad. Aquí va el detalle.
     </p>
     <p class="mt-2 text-sm text-texto-secundario">Última actualización: {actualizacion}</p>
 
