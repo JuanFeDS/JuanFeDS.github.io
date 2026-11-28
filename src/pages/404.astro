@@ -1,0 +1,36 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+
+const destinos = [
+  { href: "/", etiqueta: "🏠 Inicio" },
+  { href: "/projects", etiqueta: "🧪 Proyectos" },
+  { href: "/blog", etiqueta: "✍️ Blog" },
+  { href: "/about", etiqueta: "👋 Sobre mí" },
+];
+---
+
+<PageLayout
+  title="Página no encontrada"
+  description="La página que buscas no existe o cambió de lugar."
+>
+  <div class="mx-auto max-w-3xl px-6 py-24 text-center">
+    <p class="text-sm font-medium text-marca-texto">Error 404</p>
+    <h1 class="mt-2 text-6xl font-bold md:text-8xl font-titulares text-texto-principal">404</h1>
+    <p class="mt-6 text-xl font-titulares font-bold text-texto-principal">
+      Este experimento no salió como esperaba 🧪
+    </p>
+    <p class="mx-auto mt-3 max-w-md text-base leading-relaxed text-texto-secundario">
+      La página que buscas no existe o cambió de lugar. Prueba con alguno de estos caminos.
+    </p>
+    <div class="mt-10 flex flex-wrap justify-center gap-3">
+      {destinos.map(({ href, etiqueta }) => (
+        <a
+          href={href}
+          class="rounded-full px-5 py-2.5 text-sm font-medium transition-opacity hover:opacity-80 bg-fondo-superficie border border-borde-suave text-texto-principal"
+        >
+          {etiqueta}
+        </a>
+      ))}
+    </div>
+  </div>
+</PageLayout>
