@@ -1,0 +1,1882 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantilla de presentación — Marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Marca v0.6.0. Generado por `python -m marca construir`: no editar a mano.
+   Claro por defecto; oscuro con `.dark` o `[data-theme='dark']`. */
+
+:root {
+  --marca-consola-fondo: oklch(0.1288 0.0406 264.7);
+  --marca-consola-barra: oklch(0.1912 0.0448 264.99);
+  --marca-consola-borde: oklch(0.3196 0.0512 265.33);
+  --marca-consola-borde-barra: oklch(0.2792 0.045 265.65);
+  --marca-consola-texto: oklch(0.9685 0.0148 260.73);
+  --marca-consola-texto-atenuado: oklch(0.7907 0.0274 264.41);
+  --marca-consola-texto-tenue: oklch(0.6595 0.0283 266.5);
+  --marca-consola-prompt: oklch(0.7899 0.1328 304.75);
+  --marca-consola-ok: oklch(0.7804 0.1502 150.17);
+  --marca-consola-clave: oklch(0.7907 0.1052 264.44);
+  --marca-consola-cadena: oklch(0.7023 0.1494 73.3);
+  --marca-consola-numero: oklch(0.7789 0.1098 200.35);
+  --marca-consola-cursor: oklch(0.7899 0.1328 304.75);
+  --marca-tipografia-familia-titulares: "Bricolage Grotesque", "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --marca-tipografia-familia-cuerpo: "Plus Jakarta Sans", "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --marca-tipografia-familia-mono: "JetBrains Mono", ui-monospace, monospace;
+  --marca-tipografia-peso-normal: 400;
+  --marca-tipografia-peso-medio: 500;
+  --marca-tipografia-peso-seminegrita: 600;
+  --marca-tipografia-peso-negrita: 700;
+  --marca-tipografia-peso-extranegrita: 800;
+  --marca-tipografia-tamano-2xs: 0.64rem;
+  --marca-tipografia-tamano-xs: 0.8rem;
+  --marca-tipografia-tamano-base: 1rem;
+  --marca-tipografia-tamano-lg: 1.25rem;
+  --marca-tipografia-tamano-xl: 1.5625rem;
+  --marca-tipografia-tamano-2xl: 1.9531rem;
+  --marca-tipografia-tamano-3xl: 2.4414rem;
+  --marca-tipografia-tamano-4xl: 3.0518rem;
+  --marca-tipografia-tamano-5xl: 3.8147rem;
+  --marca-tipografia-altura-linea-apretada: 1.05;
+  --marca-tipografia-altura-linea-titulo: 1.15;
+  --marca-tipografia-altura-linea-normal: 1.5;
+  --marca-tipografia-altura-linea-relajada: 1.65;
+  --marca-tipografia-espaciado-letras-titular: -0.025;
+  --marca-tipografia-espaciado-letras-etiqueta: 0.14;
+  --marca-espaciado-0: 0rem;
+  --marca-espaciado-1: 0.25rem;
+  --marca-espaciado-2: 0.5rem;
+  --marca-espaciado-3: 0.75rem;
+  --marca-espaciado-4: 1rem;
+  --marca-espaciado-5: 1.25rem;
+  --marca-espaciado-6: 1.5rem;
+  --marca-espaciado-8: 2rem;
+  --marca-espaciado-10: 2.5rem;
+  --marca-espaciado-12: 3rem;
+  --marca-espaciado-16: 4rem;
+  --marca-espaciado-20: 5rem;
+  --marca-espaciado-relacionado: 0.5rem;
+  --marca-espaciado-grupo: 1.25rem;
+  --marca-espaciado-bloque: 3rem;
+  --marca-forma-radio-sm: 0.25rem;
+  --marca-forma-radio-md: 0.5rem;
+  --marca-forma-radio-lg: 0.9rem;
+  --marca-forma-radio-xl: 1.25rem;
+  --marca-forma-radio-pildora: 999px;
+  --marca-forma-borde-fino: 1px;
+  --marca-forma-borde-medio: 2px;
+  --marca-layout-ancho-contenido: 77.5rem;
+  --marca-layout-ancho-lectura: 42rem;
+  --marca-layout-punto-sm: 40rem;
+  --marca-layout-punto-md: 48rem;
+  --marca-layout-punto-lg: 64rem;
+  --marca-layout-punto-xl: 80rem;
+  --marca-movimiento-duracion-instantanea: 100ms;
+  --marca-movimiento-duracion-rapida: 180ms;
+  --marca-movimiento-duracion-media: 300ms;
+  --marca-movimiento-duracion-lenta: 600ms;
+  --marca-movimiento-duracion-entrada: 900ms;
+  --marca-movimiento-duracion-escalonado: 70ms;
+  --marca-movimiento-curva-entrada: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --marca-movimiento-curva-salida: cubic-bezier(0.4, 0, 1, 1);
+  --marca-movimiento-curva-continua: cubic-bezier(0.4, 0, 0.2, 1);
+  --marca-movimiento-curva-enfasis: cubic-bezier(0.16, 1, 0.3, 1);
+  --marca-azul-50: oklch(0.9693 0.0144 264.5);
+  --marca-azul-100: oklch(0.9297 0.0334 265.23);
+  --marca-azul-200: oklch(0.8692 0.0637 265.46);
+  --marca-azul-300: oklch(0.7907 0.1052 264.44);
+  --marca-azul-400: oklch(0.7002 0.1562 264.9);
+  --marca-azul-500: oklch(0.6201 0.2041 265.03);
+  --marca-azul-600: oklch(0.5408 0.2362 264.94);
+  --marca-azul-700: oklch(0.4603 0.224 265.02);
+  --marca-azul-800: oklch(0.3798 0.2041 264.99);
+  --marca-azul-900: oklch(0.2996 0.1749 265.02);
+  --marca-azul-950: oklch(0.2204 0.1381 264.79);
+  --marca-violeta-50: oklch(0.9695 0.0183 306.67);
+  --marca-violeta-100: oklch(0.9291 0.0424 305.13);
+  --marca-violeta-200: oklch(0.8706 0.0789 304.66);
+  --marca-violeta-300: oklch(0.7899 0.1328 304.75);
+  --marca-violeta-400: oklch(0.6993 0.1961 304.95);
+  --marca-violeta-500: oklch(0.6192 0.2003 305.18);
+  --marca-violeta-600: oklch(0.5403 0.1966 304.84);
+  --marca-violeta-700: oklch(0.4597 0.1869 304.88);
+  --marca-violeta-800: oklch(0.3797 0.1692 304.87);
+  --marca-violeta-900: oklch(0.3005 0.1455 305.3);
+  --marca-violeta-950: oklch(0.2213 0.115 305);
+  --marca-ambar-50: oklch(0.9302 0.1308 98.06);
+  --marca-ambar-100: oklch(0.8969 0.147 92.64);
+  --marca-ambar-200: oklch(0.8533 0.1606 84.76);
+  --marca-ambar-300: oklch(0.7901 0.1653 76.96);
+  --marca-ambar-400: oklch(0.7023 0.1494 73.3);
+  --marca-ambar-500: oklch(0.6221 0.1345 70.38);
+  --marca-ambar-600: oklch(0.5418 0.1184 68.66);
+  --marca-ambar-700: oklch(0.4625 0.1014 68.19);
+  --marca-ambar-800: oklch(0.3823 0.0824 70.85);
+  --marca-ambar-900: oklch(0.3016 0.0633 76.23);
+  --marca-ambar-950: oklch(0.2195 0.0371 77.28);
+  --marca-neutro-50: oklch(0.9685 0.0148 260.73);
+  --marca-neutro-100: oklch(0.9301 0.0217 265.76);
+  --marca-neutro-200: oklch(0.8693 0.0263 266.59);
+  --marca-neutro-300: oklch(0.7907 0.0274 264.41);
+  --marca-neutro-400: oklch(0.7004 0.0287 262.3);
+  --marca-neutro-500: oklch(0.6192 0.0306 265.32);
+  --marca-neutro-600: oklch(0.5402 0.0288 263.21);
+  --marca-neutro-700: oklch(0.4594 0.028 264.25);
+  --marca-neutro-800: oklch(0.3792 0.0253 266.9);
+  --marca-neutro-900: oklch(0.3001 0.0217 262.52);
+  --marca-neutro-950: oklch(0.2217 0.0168 264.15);
+  --marca-neutro-fondo-claro: oklch(0.9843 0.0074 260.73);
+  --marca-neutro-fondo-oscuro: oklch(0.1797 0.0492 265.21);
+  --marca-neutro-blanco: oklch(1 0 0);
+  --marca-noche-superficie: oklch(0.2034 0.04 265.69);
+  --marca-noche-elevada: oklch(0.2612 0.0404 263.5);
+  --marca-noche-linea: oklch(0.3004 0.0295 262.8);
+  --marca-noche-texto-tenue: oklch(0.6595 0.0283 266.5);
+  --marca-noche-profundo: oklch(0.1499 0.0405 264.71);
+  --marca-noche-barra: oklch(0.1226 0.0392 266.6);
+  --marca-datos-1: oklch(0.5494 0.2397 265.08);
+  --marca-datos-2: oklch(0.8363 0.1582 79.77);
+  --marca-datos-3: oklch(0.7789 0.1098 200.35);
+  --marca-datos-4: oklch(0.6007 0.2 349.96);
+  --marca-datos-5: oklch(0.7003 0.1603 310.07);
+  --marca-datos-6: oklch(0.5004 0.1303 149.97);
+  --marca-datos-7: oklch(0.5987 0.17 24.97);
+  --marca-datos-8: oklch(0.7193 0.15 149.94);
+  --marca-dominio-claro-data-engineering: oklch(0.4596 0.2393 265.04);
+  --marca-dominio-claro-machine-learning: oklch(0.4656 0.1124 57.21);
+  --marca-dominio-claro-ia: oklch(0.4744 0.0808 202.84);
+  --marca-dominio-claro-analitica: oklch(0.4647 0.1935 350.61);
+  --marca-dominio-claro-web: oklch(0.4603 0.1597 309.92);
+  --marca-dominio-claro-movil: oklch(0.4611 0.1283 149.55);
+  --marca-dominio-oscuro-data-engineering: oklch(0.7514 0.1308 253.25);
+  --marca-dominio-oscuro-machine-learning: oklch(0.8001 0.16 78.34);
+  --marca-dominio-oscuro-ia: oklch(0.8002 0.1099 200.36);
+  --marca-dominio-oscuro-analitica: oklch(0.7676 0.1783 343.54);
+  --marca-dominio-oscuro-web: oklch(0.7956 0.1464 312.97);
+  --marca-dominio-oscuro-movil: oklch(0.7995 0.1293 150.23);
+  --marca-estado-claro-exito: oklch(0.4611 0.1283 149.55);
+  --marca-estado-claro-aviso: oklch(0.4651 0.1155 54.73);
+  --marca-estado-claro-error: oklch(0.4603 0.1706 24.92);
+  --marca-estado-claro-info: oklch(0.4673 0.1319 249.88);
+  --marca-estado-oscuro-exito: oklch(0.7995 0.1293 150.23);
+  --marca-estado-oscuro-aviso: oklch(0.8002 0.1674 77.05);
+  --marca-estado-oscuro-error: oklch(0.765 0.1393 25.04);
+  --marca-estado-oscuro-info: oklch(0.7914 0.1207 237.58);
+  --marca-nivel-claro-1: oklch(0.6409 0.0721 265.05);
+  --marca-nivel-claro-2: oklch(0.5391 0.1328 265.12);
+  --marca-nivel-claro-3: oklch(0.4397 0.1921 265.01);
+  --marca-nivel-claro-4: oklch(0.3406 0.2283 265.07);
+  --marca-nivel-claro-5: oklch(0.2411 0.1656 264.93);
+  --marca-nivel-oscuro-1: oklch(0.5399 0.0719 264.9);
+  --marca-nivel-oscuro-2: oklch(0.6011 0.1319 264.83);
+  --marca-nivel-oscuro-3: oklch(0.6707 0.1735 264.97);
+  --marca-nivel-oscuro-4: oklch(0.7596 0.1223 265.13);
+  --marca-nivel-oscuro-5: oklch(0.8503 0.0735 264.44);
+  --marca-nivel-texto-claro-1: oklch(0.4991 0.0729 265.58);
+  --marca-nivel-texto-claro-2: oklch(0.4609 0.1318 264.91);
+  --marca-nivel-texto-claro-3: oklch(0.4205 0.1911 264.89);
+  --marca-nivel-texto-claro-4: oklch(0.3406 0.2283 265.07);
+  --marca-nivel-texto-claro-5: oklch(0.2411 0.1656 264.93);
+  --marca-nivel-texto-oscuro-1: oklch(0.7197 0.0728 265.88);
+  --marca-nivel-texto-oscuro-2: oklch(0.7395 0.132 265.21);
+  --marca-nivel-texto-oscuro-3: oklch(0.7709 0.1161 264.88);
+  --marca-nivel-texto-oscuro-4: oklch(0.8 0.1002 264.82);
+  --marca-nivel-texto-oscuro-5: oklch(0.8503 0.0735 264.44);
+  --marca-nivel-color-claro-1: oklch(0.5998 0.1496 150.16);
+  --marca-nivel-color-claro-2: oklch(0.5991 0.1397 245.1);
+  --marca-nivel-color-claro-3: oklch(0.6035 0.1342 66.15);
+  --marca-nivel-color-claro-4: oklch(0.6004 0.1639 47.86);
+  --marca-nivel-color-claro-5: oklch(0.5987 0.17 24.97);
+  --marca-nivel-color-oscuro-1: oklch(0.7407 0.1507 149.85);
+  --marca-nivel-color-oscuro-2: oklch(0.7411 0.1399 244.91);
+  --marca-nivel-color-oscuro-3: oklch(0.7411 0.1566 74.7);
+  --marca-nivel-color-oscuro-4: oklch(0.7404 0.1699 52.12);
+  --marca-nivel-color-oscuro-5: oklch(0.7333 0.1635 24.95);
+  --marca-categoria-claro-lenguajes: oklch(0.4637 0.1426 41.03);
+  --marca-categoria-claro-ml-ia: oklch(0.46 0.1799 330.12);
+  --marca-categoria-claro-backend: oklch(0.4768 0.0888 223.04);
+  --marca-categoria-claro-frontend: oklch(0.4636 0.1337 134.28);
+  --marca-categoria-claro-cloud-data: oklch(0.4599 0.1606 20.04);
+  --marca-categoria-oscuro-lenguajes: oklch(0.7859 0.1496 58.61);
+  --marca-categoria-oscuro-ml-ia: oklch(0.8003 0.1799 330.14);
+  --marca-categoria-oscuro-backend: oklch(0.8001 0.12 215.18);
+  --marca-categoria-oscuro-frontend: oklch(0.8009 0.1703 129.99);
+  --marca-categoria-oscuro-cloud-data: oklch(0.7725 0.1342 19.5);
+  --marca-terminal-fondo: oklch(0.1288 0.0406 264.7);
+  --marca-terminal-barra: oklch(0.1912 0.0448 264.99);
+  --marca-terminal-borde: oklch(0.3196 0.0512 265.33);
+  --marca-terminal-borde-barra: oklch(0.2792 0.045 265.65);
+  --marca-terminal-ok: oklch(0.7804 0.1502 150.17);
+  --marca-terminal-numero: oklch(0.7789 0.1098 200.35);
+}
+
+:root, [data-theme='light'] {
+  --marca-fondo-pagina: oklch(0.9843 0.0074 260.73);
+  --marca-fondo-superficie: oklch(1 0 0);
+  --marca-fondo-elevado: oklch(0.9685 0.0148 260.73);
+  --marca-fondo-profundo: oklch(0.9843 0.0074 260.73);
+  --marca-fondo-barra: oklch(0.9843 0.0074 260.73);
+  --marca-borde-suave: oklch(0.8693 0.0263 266.59);
+  --marca-borde-fuerte: oklch(0.6192 0.0306 265.32);
+  --marca-texto-principal: oklch(0.3001 0.0217 262.52);
+  --marca-texto-secundario: oklch(0.4594 0.028 264.25);
+  --marca-texto-tenue: oklch(0.5402 0.0288 263.21);
+  --marca-marca-texto: oklch(0.4603 0.224 265.02);
+  --marca-marca-fuerte: oklch(0.5408 0.2362 264.94);
+  --marca-marca-sobre-fuerte: oklch(1 0 0);
+  --marca-marca-suave: oklch(0.9297 0.0334 265.23);
+  --marca-marca-sobre-suave: oklch(0.3798 0.2041 264.99);
+  --marca-senal-relleno: oklch(0.6993 0.1961 304.95);
+  --marca-senal-sobre-relleno: oklch(0.2217 0.0168 264.15);
+  --marca-senal-fuerte: oklch(0.5403 0.1966 304.84);
+  --marca-senal-sobre-fuerte: oklch(1 0 0);
+  --marca-senal-texto-grande: oklch(0.5403 0.1966 304.84);
+  --marca-senal-suave: oklch(0.9291 0.0424 305.13);
+  --marca-senal-sobre-suave: oklch(0.3797 0.1692 304.87);
+  --marca-foco-anillo: oklch(0.5408 0.2362 264.94);
+  --marca-estado-exito: oklch(0.4611 0.1283 149.55);
+  --marca-estado-aviso: oklch(0.4651 0.1155 54.73);
+  --marca-estado-error: oklch(0.4603 0.1706 24.92);
+  --marca-estado-info: oklch(0.4673 0.1319 249.88);
+  --marca-dominio-data-engineering: oklch(0.4596 0.2393 265.04);
+  --marca-dominio-machine-learning: oklch(0.4656 0.1124 57.21);
+  --marca-dominio-ia: oklch(0.4744 0.0808 202.84);
+  --marca-dominio-analitica: oklch(0.4647 0.1935 350.61);
+  --marca-dominio-web: oklch(0.4603 0.1597 309.92);
+  --marca-dominio-movil: oklch(0.4611 0.1283 149.55);
+  --marca-nivel-1: oklch(0.6409 0.0721 265.05);
+  --marca-nivel-2: oklch(0.5391 0.1328 265.12);
+  --marca-nivel-3: oklch(0.4397 0.1921 265.01);
+  --marca-nivel-4: oklch(0.3406 0.2283 265.07);
+  --marca-nivel-5: oklch(0.2411 0.1656 264.93);
+  --marca-nivel-texto-1: oklch(0.4991 0.0729 265.58);
+  --marca-nivel-texto-2: oklch(0.4609 0.1318 264.91);
+  --marca-nivel-texto-3: oklch(0.4205 0.1911 264.89);
+  --marca-nivel-texto-4: oklch(0.3406 0.2283 265.07);
+  --marca-nivel-texto-5: oklch(0.2411 0.1656 264.93);
+  --marca-nivel-color-1: oklch(0.5998 0.1496 150.16);
+  --marca-nivel-color-2: oklch(0.5991 0.1397 245.1);
+  --marca-nivel-color-3: oklch(0.6035 0.1342 66.15);
+  --marca-nivel-color-4: oklch(0.6004 0.1639 47.86);
+  --marca-nivel-color-5: oklch(0.5987 0.17 24.97);
+  --marca-categoria-lenguajes: oklch(0.4637 0.1426 41.03);
+  --marca-categoria-ml-ia: oklch(0.46 0.1799 330.12);
+  --marca-categoria-backend: oklch(0.4768 0.0888 223.04);
+  --marca-categoria-frontend: oklch(0.4636 0.1337 134.28);
+  --marca-categoria-cloud-data: oklch(0.4599 0.1606 20.04);
+  --marca-dominio-relleno-data-engineering: oklch(0.4596 0.2393 265.04);
+  --marca-dominio-relleno-machine-learning: oklch(0.4656 0.1124 57.21);
+  --marca-dominio-relleno-ia: oklch(0.4744 0.0808 202.84);
+  --marca-dominio-relleno-analitica: oklch(0.4647 0.1935 350.61);
+  --marca-dominio-relleno-web: oklch(0.4603 0.1597 309.92);
+  --marca-dominio-relleno-movil: oklch(0.4611 0.1283 149.55);
+  --marca-fondo-aurora: radial-gradient(ellipse at 15% 40%, color-mix(in oklch, var(--marca-azul-500) 10%, transparent), transparent 55%), radial-gradient(ellipse at 85% 15%, color-mix(in oklch, var(--marca-violeta-400) 8%, transparent), transparent 55%), radial-gradient(ellipse at 60% 85%, color-mix(in oklch, var(--marca-azul-400) 8%, transparent), transparent 55%);
+  --marca-fondo-aurora-portada: radial-gradient(ellipse at 15% 40%, color-mix(in oklch, var(--marca-azul-500) 20%, transparent), transparent 55%), radial-gradient(ellipse at 85% 15%, color-mix(in oklch, var(--marca-violeta-400) 16%, transparent), transparent 55%), radial-gradient(ellipse at 60% 85%, color-mix(in oklch, var(--marca-azul-400) 14%, transparent), transparent 55%);
+  --marca-degradado-marca: linear-gradient(135deg, var(--marca-azul-600), var(--marca-violeta-600));
+  --marca-degradado-boton: linear-gradient(135deg, var(--marca-marca-fuerte), var(--marca-violeta-600));
+  color-scheme: light;
+}
+
+.dark, [data-theme='dark'] {
+  --marca-fondo-pagina: oklch(0.1797 0.0492 265.21);
+  --marca-fondo-superficie: oklch(0.2034 0.04 265.69);
+  --marca-fondo-elevado: oklch(0.2612 0.0404 263.5);
+  --marca-fondo-profundo: oklch(0.1499 0.0405 264.71);
+  --marca-fondo-barra: oklch(0.1226 0.0392 266.6);
+  --marca-borde-suave: oklch(0.3004 0.0295 262.8);
+  --marca-borde-fuerte: oklch(0.6192 0.0306 265.32);
+  --marca-texto-principal: oklch(0.9685 0.0148 260.73);
+  --marca-texto-secundario: oklch(0.7907 0.0274 264.41);
+  --marca-texto-tenue: oklch(0.6595 0.0283 266.5);
+  --marca-marca-texto: oklch(0.7907 0.1052 264.44);
+  --marca-marca-fuerte: oklch(0.5408 0.2362 264.94);
+  --marca-marca-sobre-fuerte: oklch(1 0 0);
+  --marca-marca-suave: oklch(0.2996 0.1749 265.02);
+  --marca-marca-sobre-suave: oklch(0.8692 0.0637 265.46);
+  --marca-senal-relleno: oklch(0.6993 0.1961 304.95);
+  --marca-senal-sobre-relleno: oklch(0.2217 0.0168 264.15);
+  --marca-senal-fuerte: oklch(0.5403 0.1966 304.84);
+  --marca-senal-sobre-fuerte: oklch(1 0 0);
+  --marca-senal-texto-grande: oklch(0.6993 0.1961 304.95);
+  --marca-senal-suave: oklch(0.3005 0.1455 305.3);
+  --marca-senal-sobre-suave: oklch(0.8706 0.0789 304.66);
+  --marca-foco-anillo: oklch(0.7002 0.1562 264.9);
+  --marca-estado-exito: oklch(0.7995 0.1293 150.23);
+  --marca-estado-aviso: oklch(0.8002 0.1674 77.05);
+  --marca-estado-error: oklch(0.765 0.1393 25.04);
+  --marca-estado-info: oklch(0.7914 0.1207 237.58);
+  --marca-dominio-data-engineering: oklch(0.7514 0.1308 253.25);
+  --marca-dominio-machine-learning: oklch(0.8001 0.16 78.34);
+  --marca-dominio-ia: oklch(0.8002 0.1099 200.36);
+  --marca-dominio-analitica: oklch(0.7676 0.1783 343.54);
+  --marca-dominio-web: oklch(0.7956 0.1464 312.97);
+  --marca-dominio-movil: oklch(0.7995 0.1293 150.23);
+  --marca-nivel-1: oklch(0.5399 0.0719 264.9);
+  --marca-nivel-2: oklch(0.6011 0.1319 264.83);
+  --marca-nivel-3: oklch(0.6707 0.1735 264.97);
+  --marca-nivel-4: oklch(0.7596 0.1223 265.13);
+  --marca-nivel-5: oklch(0.8503 0.0735 264.44);
+  --marca-nivel-texto-1: oklch(0.7197 0.0728 265.88);
+  --marca-nivel-texto-2: oklch(0.7395 0.132 265.21);
+  --marca-nivel-texto-3: oklch(0.7709 0.1161 264.88);
+  --marca-nivel-texto-4: oklch(0.8 0.1002 264.82);
+  --marca-nivel-texto-5: oklch(0.8503 0.0735 264.44);
+  --marca-nivel-color-1: oklch(0.7407 0.1507 149.85);
+  --marca-nivel-color-2: oklch(0.7411 0.1399 244.91);
+  --marca-nivel-color-3: oklch(0.7411 0.1566 74.7);
+  --marca-nivel-color-4: oklch(0.7404 0.1699 52.12);
+  --marca-nivel-color-5: oklch(0.7333 0.1635 24.95);
+  --marca-categoria-lenguajes: oklch(0.7859 0.1496 58.61);
+  --marca-categoria-ml-ia: oklch(0.8003 0.1799 330.14);
+  --marca-categoria-backend: oklch(0.8001 0.12 215.18);
+  --marca-categoria-frontend: oklch(0.8009 0.1703 129.99);
+  --marca-categoria-cloud-data: oklch(0.7725 0.1342 19.5);
+  --marca-dominio-relleno-data-engineering: oklch(0.4596 0.2393 265.04);
+  --marca-dominio-relleno-machine-learning: oklch(0.4656 0.1124 57.21);
+  --marca-dominio-relleno-ia: oklch(0.4744 0.0808 202.84);
+  --marca-dominio-relleno-analitica: oklch(0.4647 0.1935 350.61);
+  --marca-dominio-relleno-web: oklch(0.4603 0.1597 309.92);
+  --marca-dominio-relleno-movil: oklch(0.4611 0.1283 149.55);
+  --marca-fondo-aurora: radial-gradient(ellipse at 15% 40%, color-mix(in oklch, var(--marca-azul-500) 18%, transparent), transparent 55%), radial-gradient(ellipse at 85% 15%, color-mix(in oklch, var(--marca-violeta-400) 12%, transparent), transparent 55%), radial-gradient(ellipse at 60% 85%, color-mix(in oklch, var(--marca-azul-400) 12%, transparent), transparent 55%);
+  --marca-fondo-aurora-portada: radial-gradient(ellipse at 15% 40%, color-mix(in oklch, var(--marca-azul-500) 34%, transparent), transparent 55%), radial-gradient(ellipse at 85% 15%, color-mix(in oklch, var(--marca-violeta-400) 26%, transparent), transparent 55%), radial-gradient(ellipse at 60% 85%, color-mix(in oklch, var(--marca-azul-400) 26%, transparent), transparent 55%);
+  --marca-degradado-marca: linear-gradient(135deg, var(--marca-azul-400), var(--marca-violeta-400));
+  --marca-degradado-boton: linear-gradient(135deg, var(--marca-marca-fuerte), var(--marca-violeta-600));
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes marca-deriva {
+    from { background-position: 0% 0%; }
+    to { background-position: 14% 20%; }
+  }
+  .marca-deriva { background-size: 140% 140%; animation: marca-deriva 40s ease-in-out infinite alternate; }
+}
+</style>
+<style>
+/* Láminas HTML de la marca (RFC-011, H3). Escenario fijo de 1920 x 1080 escalado a la ventana.
+   Todo valor sale de marca.css (--marca-*). El tamaño de letra base es 24 px para que el cuerpo
+   se lea desde el fondo de la sala; los tokens en rem escalan solos. */
+html { font-size: 24px; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--marca-neutro-950); font-family: var(--marca-tipografia-familia-cuerpo); overflow: hidden; }
+
+.escenario { position: fixed; left: 50%; top: 50%; width: 1920px; height: 1080px; transform: translate(-50%, -50%) scale(var(--escala, 0.5)); transform-origin: center; }
+.lamina { position: absolute; inset: 0; padding: 96px 120px 120px; display: flex; flex-direction: column; opacity: 0; visibility: hidden; overflow: hidden; background: var(--marca-fondo-pagina); color: var(--marca-texto-principal); line-height: var(--marca-tipografia-altura-linea-normal); }
+.lamina.activa { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .lamina { transition: opacity var(--marca-movimiento-duracion-media) var(--marca-movimiento-curva-continua), visibility 0s linear var(--marca-movimiento-duracion-media); }
+  .lamina.activa { transition: opacity var(--marca-movimiento-duracion-media) var(--marca-movimiento-curva-continua), visibility 0s; }
+  [data-paso] { transition: opacity var(--marca-movimiento-duracion-lenta) var(--marca-movimiento-curva-entrada), transform var(--marca-movimiento-duracion-lenta) var(--marca-movimiento-curva-entrada); }
+}
+[data-paso] { opacity: 0; transform: translateY(var(--marca-espaciado-4)); }
+[data-paso].visto { opacity: 1; transform: none; }
+
+/* Tipografía de lámina */
+.lamina h1, .lamina h2, .lamina h3 { margin: 0; font-family: var(--marca-tipografia-familia-titulares); font-weight: var(--marca-tipografia-peso-extranegrita); letter-spacing: var(--marca-tipografia-espaciado-letras-titular); line-height: var(--marca-tipografia-altura-linea-titulo); }
+.titulo-accion { font-size: var(--marca-tipografia-tamano-3xl); max-width: 1560px; }
+.subtitulo { margin: var(--marca-espaciado-3) 0 0; font-size: var(--marca-tipografia-tamano-lg); color: var(--marca-texto-secundario); max-width: 1500px; }
+.kicker { font-family: var(--marca-tipografia-familia-mono); font-size: var(--marca-tipografia-tamano-xs); letter-spacing: var(--marca-tipografia-espaciado-letras-etiqueta); text-transform: uppercase; color: var(--marca-marca-texto); }
+.cuerpo { flex: 1; min-height: 0; margin-top: var(--marca-espaciado-6); display: flex; }
+.mono { font-family: var(--marca-tipografia-familia-mono); }
+
+.estatico .lamina, .estatico [data-paso] { transition: none !important; }
+
+/* Pie: fuente y número de página en cada lámina de contenido */
+.pie { position: absolute; left: 120px; right: 120px; bottom: 44px; display: flex; justify-content: space-between; align-items: baseline; gap: var(--marca-espaciado-6); font-size: var(--marca-tipografia-tamano-xs); color: var(--marca-texto-tenue); }
+.pie .fuente { max-width: 1400px; }
+.pie .pagina { font-family: var(--marca-tipografia-familia-mono); white-space: nowrap; }
+
+/* Marcador de avance (tracker) */
+.marcador { position: absolute; top: 40px; right: 120px; display: flex; gap: var(--marca-espaciado-4); font-family: var(--marca-tipografia-familia-mono); font-size: var(--marca-tipografia-tamano-2xs); letter-spacing: var(--marca-tipografia-espaciado-letras-etiqueta); text-transform: uppercase; color: var(--marca-texto-tenue); }
+.marcador span { padding-bottom: 4px; border-bottom: var(--marca-forma-borde-medio) solid transparent; }
+.marcador span.aqui { color: var(--marca-marca-texto); border-bottom-color: var(--marca-marca-fuerte); }
+
+/* Portada, separador, cifra y cierre (oscuras) */
+.portada, .separador, .cifra, .cierre { justify-content: center; }
+.portada h1 { font-size: var(--marca-tipografia-tamano-5xl); max-width: 1400px; }
+.portada .subtitulo, .cierre .subtitulo { color: var(--marca-texto-secundario); }
+.portada .firma { position: absolute; left: 120px; bottom: 80px; font-family: var(--marca-tipografia-familia-titulares); font-weight: var(--marca-tipografia-peso-extranegrita); font-size: var(--marca-tipografia-tamano-lg); }
+.portada .firma i { font-style: normal; color: var(--marca-senal-texto-grande); }
+.fondo-aurora { background-image: var(--marca-fondo-aurora); }
+.separador h2 { font-size: var(--marca-tipografia-tamano-4xl); max-width: 1400px; }
+.separador .numero { font-family: var(--marca-tipografia-familia-mono); font-size: var(--marca-tipografia-tamano-lg); color: var(--marca-senal-texto-grande); margin-bottom: var(--marca-espaciado-4); }
+.cifra .numero-grande { font-family: var(--marca-tipografia-familia-titulares); font-weight: var(--marca-tipografia-peso-extranegrita); font-size: 300px; line-height: 1; letter-spacing: var(--marca-tipografia-espaciado-letras-titular); color: var(--marca-marca-texto); }
+.cifra h2 { font-size: var(--marca-tipografia-tamano-3xl); max-width: 1300px; margin-top: var(--marca-espaciado-4); }
+.cierre h2 { font-size: var(--marca-tipografia-tamano-4xl); max-width: 1400px; }
+
+/* Resumen ejecutivo y recomendaciones: lista numerada */
+.lista-numerada { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--marca-espaciado-5); align-content: start; counter-reset: n; width: 100%; }
+.lista-numerada li { counter-increment: n; display: grid; grid-template-columns: 72px 1fr 90px; gap: var(--marca-espaciado-4); align-items: baseline; font-size: var(--marca-tipografia-tamano-xl); line-height: var(--marca-tipografia-altura-linea-titulo); border-top: var(--marca-forma-borde-fino) solid var(--marca-borde-suave); padding-top: var(--marca-espaciado-4); }
+.lista-numerada li::before { content: counter(n); font-family: var(--marca-tipografia-familia-mono); font-size: var(--marca-tipografia-tamano-lg); color: var(--marca-marca-texto); }
+.lista-numerada li .ref { font-family: var(--marca-tipografia-familia-mono); font-size: var(--marca-tipografia-tamano-xs); color: var(--marca-texto-tenue); text-align: right; }
+.lista-numerada li b { font-weight: var(--marca-tipografia-peso-negrita); }
+.lista-numerada.sin-ref li { grid-template-columns: 72px 1fr; }
+
+/* Evidencia: gráfico con llamadas, tabla y dos columnas */
+.evidencia { display: grid; grid-template-columns: 1fr 460px; gap: var(--marca-espaciado-8); width: 100%; align-items: stretch; }
+.evidencia.sola { grid-template-columns: 1fr; }
+.grafico { width: 100%; height: 100%; min-height: 560px; }
+.llamadas { display: grid; gap: var(--marca-espaciado-5); align-content: start; margin: 0; padding: 0; list-style: none; }
+.llamadas li { border-left: var(--marca-forma-borde-medio) solid var(--marca-senal-relleno); padding-left: var(--marca-espaciado-4); font-size: var(--marca-tipografia-tamano-base); color: var(--marca-texto-secundario); line-height: var(--marca-tipografia-altura-linea-normal); }
+.llamadas li b { display: block; color: var(--marca-texto-principal); font-size: var(--marca-tipografia-tamano-lg); font-family: var(--marca-tipografia-familia-titulares); }
+.columnas { display: grid; grid-template-columns: 1fr 1fr; gap: var(--marca-espaciado-10); width: 100%; }
+.columnas h3 { font-size: var(--marca-tipografia-tamano-lg); margin-bottom: var(--marca-espaciado-3); color: var(--marca-texto-secundario); }
+.columnas .grafico { min-height: 520px; }
+.tabla-lamina table { width: 100%; border-collapse: collapse; font-size: var(--marca-tipografia-tamano-lg); }
+
+/* Cita */
+.cita blockquote { margin: auto 0; font-family: var(--marca-tipografia-familia-titulares); font-weight: var(--marca-tipografia-peso-negrita); font-size: var(--marca-tipografia-tamano-3xl); line-height: var(--marca-tipografia-altura-linea-titulo); max-width: 1400px; }
+.cita cite { display: block; margin-top: var(--marca-espaciado-5); font-style: normal; font-size: var(--marca-tipografia-tamano-lg); color: var(--marca-texto-secundario); }
+
+/* Apéndice */
+.apendice .etiqueta-apendice { font-family: var(--marca-tipografia-familia-mono); font-size: var(--marca-tipografia-tamano-xs); color: var(--marca-texto-tenue); letter-spacing: var(--marca-tipografia-espaciado-letras-etiqueta); text-transform: uppercase; }
+.apendice p, .apendice li { font-size: var(--marca-tipografia-tamano-lg); color: var(--marca-texto-secundario); }
+
+/* Controles y vista general (no se imprimen) */
+.controles { position: fixed; right: 20px; bottom: 16px; display: flex; gap: 8px; z-index: 20; opacity: 0.0; transition: opacity 0.2s; }
+body:hover .controles { opacity: 1; }
+.controles button { font: inherit; font-size: 14px; font-weight: 600; background: var(--marca-neutro-900); color: var(--marca-neutro-50); border: 1px solid var(--marca-neutro-700); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+.indice { position: fixed; inset: 0; z-index: 30; display: none; background: var(--marca-neutro-950); color: var(--marca-neutro-50); overflow: auto; padding: 48px 64px; font-family: var(--marca-tipografia-familia-cuerpo); }
+.indice.abierto { display: block; }
+.indice h2 { font-family: var(--marca-tipografia-familia-titulares); font-size: 28px; margin: 0 0 24px; }
+.indice ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 1100px; }
+.indice li { display: grid; grid-template-columns: 70px 1fr 120px; gap: 16px; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 18px; }
+.indice li:hover, .indice li.aqui { background: var(--marca-neutro-800); }
+.indice li .n { font-family: var(--marca-tipografia-familia-mono); color: var(--marca-neutro-400); }
+.indice li .t { color: var(--marca-neutro-500); font-family: var(--marca-tipografia-familia-mono); font-size: 13px; text-align: right; }
+
+@page { size: 1920px 1080px; margin: 0; }
+@media print {
+  html, body { overflow: visible; background: none; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .escenario { position: static; transform: none; width: 1920px; height: auto; }
+  .lamina { position: relative; width: 1920px; height: 1080px; opacity: 1; visibility: visible; transition: none; break-after: page; page-break-after: always; break-inside: avoid; }
+  .lamina:last-of-type { break-after: auto; page-break-after: auto; }
+  [data-paso] { opacity: 1; transform: none; transition: none; }
+  .controles, .indice { display: none; }
+}
+
+/* ---- Vida: color como superficie, escala, trama y entrada escalonada ----
+   Sigue las reglas de la marca: formas planas (sin degradados de color), el azul manda,
+   el violeta es un detalle pequeño y todo sale de tokens. */
+.lamina.claro { background-image: radial-gradient(var(--marca-borde-suave) 2px, transparent 2.6px); background-size: 48px 48px; background-position: 40px 40px; }
+.lamina.claro::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 22px; background: var(--marca-marca-fuerte); }
+.lamina.claro::after { content: ""; position: absolute; left: 0; top: 0; width: 22px; height: 150px; background: var(--marca-senal-relleno); }
+.titulo-accion em { font-style: normal; color: var(--marca-marca-texto); }
+.subtitulo { position: relative; padding-left: var(--marca-espaciado-5); }
+.subtitulo::before { content: ""; position: absolute; left: 0; top: 0.35em; bottom: 0.35em; width: 6px; border-radius: 3px; background: var(--marca-senal-relleno); }
+.portada .subtitulo, .cierre .subtitulo { padding-left: 0; }
+.portada .subtitulo::before, .cierre .subtitulo::before { display: none; }
+
+/* Llamadas como tarjetas de color suave */
+.llamadas { gap: var(--marca-espaciado-4); }
+.llamadas li { background: var(--marca-marca-suave); color: var(--marca-marca-sobre-suave); border-left: 8px solid var(--marca-marca-fuerte); border-radius: 0 var(--marca-forma-radio-lg) var(--marca-forma-radio-lg) 0; padding: var(--marca-espaciado-5); }
+.llamadas li b { color: var(--marca-marca-texto); font-size: var(--marca-tipografia-tamano-2xl); line-height: 1.1; margin-bottom: var(--marca-espaciado-1); }
+.evidencia { grid-template-columns: 1fr 500px; }
+
+/* Tabla grande para llenar la lámina */
+.lamina .grafico table { font-size: var(--marca-tipografia-tamano-xl) !important; }
+.lamina .grafico table th, .lamina .grafico table td { padding: 0.7rem 0.9rem !important; }
+.lamina .grafico table th { font-size: var(--marca-tipografia-tamano-xs) !important; }
+
+/* Numerales de las listas, más presentes */
+.lista-numerada li::before { font-size: var(--marca-tipografia-tamano-2xl); font-weight: var(--marca-tipografia-peso-extranegrita); font-family: var(--marca-tipografia-familia-titulares); }
+
+/* Portada y cierre: anillos planos que dan escala y profundidad sin degradados */
+.portada::before, .cierre::before { content: ""; position: absolute; right: -240px; bottom: -320px; width: 1100px; height: 1100px; border-radius: 50%; border: 4px solid var(--marca-azul-500); opacity: 0.45; }
+.portada::after, .cierre::after { content: ""; position: absolute; right: 210px; top: -230px; width: 560px; height: 560px; border-radius: 50%; border: 4px solid var(--marca-violeta-400); opacity: 0.5; }
+.portada h1, .portada .kicker, .portada .subtitulo, .cierre h2, .cierre .kicker, .cierre .subtitulo { position: relative; z-index: 1; }
+
+/* Separador: superficie de azul sólido con el número enorme de fondo */
+.separador.solido { background: var(--marca-marca-fuerte); color: var(--marca-marca-sobre-fuerte); }
+.separador.solido .numero { position: absolute; right: 110px; bottom: -30px; font-family: var(--marca-tipografia-familia-titulares); font-weight: var(--marca-tipografia-peso-extranegrita); font-size: 620px; line-height: 1; letter-spacing: var(--marca-tipografia-espaciado-letras-titular); color: var(--marca-marca-sobre-fuerte); opacity: 0.16; margin: 0; }
+.separador.solido h2 { position: relative; z-index: 1; }
+.separador.solido .marcador span { color: var(--marca-marca-sobre-fuerte); opacity: 0.7; }
+.separador.solido .marcador span.aqui { opacity: 1; border-bottom-color: var(--marca-marca-sobre-fuerte); }
+
+/* Cifra: franja de color a la izquierda */
+.cifra::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 22px; background: var(--marca-marca-fuerte); }
+.cifra::after { content: ""; position: absolute; left: 0; top: 0; width: 22px; height: 150px; background: var(--marca-senal-relleno); }
+
+/* Entrada escalonada del contenido al llegar a una lámina (solo con movimiento permitido) */
+@keyframes entra-lamina { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .lamina.activa .kicker, .lamina.activa .numero-grande { animation: entra-lamina var(--marca-movimiento-duracion-lenta) var(--marca-movimiento-curva-entrada) both; }
+  .lamina.activa h1, .lamina.activa h2, .lamina.activa blockquote { animation: entra-lamina var(--marca-movimiento-duracion-lenta) var(--marca-movimiento-curva-entrada) var(--marca-movimiento-duracion-escalonado) both; }
+  .lamina.activa .subtitulo { animation: entra-lamina var(--marca-movimiento-duracion-lenta) var(--marca-movimiento-curva-entrada) calc(var(--marca-movimiento-duracion-escalonado) * 2) both; }
+  .lamina.activa .cuerpo { animation: entra-lamina var(--marca-movimiento-duracion-lenta) var(--marca-movimiento-curva-entrada) calc(var(--marca-movimiento-duracion-escalonado) * 3) both; }
+  .estatico .lamina * { animation: none !important; }
+}
+@media print { .lamina * { animation: none !important; } }
+
+/* ---- Vibra del portafolio: aurora en movimiento (solo fondos), barrido diagonal y trazos que se dibujan ---- */
+.lamina.oscuro:not(.solido) {
+  background-image:
+    radial-gradient(ellipse at 15% 40%, color-mix(in oklch, var(--marca-azul-500) 34%, transparent), transparent 55%),
+    radial-gradient(ellipse at 85% 15%, color-mix(in oklch, var(--marca-violeta-400) 24%, transparent), transparent 55%),
+    radial-gradient(ellipse at 60% 90%, color-mix(in oklch, var(--marca-azul-400) 22%, transparent), transparent 55%);
+  background-size: 160% 160%, 150% 150%, 170% 170%;
+  background-position: 0% 30%, 100% 0%, 60% 100%;
+  background-repeat: no-repeat;
+}
+.lamina.claro {
+  background-image:
+    radial-gradient(var(--marca-borde-suave) 2px, transparent 2.6px),
+    radial-gradient(ellipse at 90% 0%, color-mix(in oklch, var(--marca-azul-500) 12%, transparent), transparent 50%),
+    radial-gradient(ellipse at 0% 100%, color-mix(in oklch, var(--marca-violeta-400) 10%, transparent), transparent 50%);
+  background-size: 48px 48px, 140% 140%, 140% 140%;
+  background-position: 40px 40px, 100% 0%, 0% 100%;
+  background-repeat: repeat, no-repeat, no-repeat;
+}
+@keyframes aurora-oscura {
+  from { background-position: 0% 30%, 100% 0%, 60% 100%; }
+  to { background-position: 40% 70%, 60% 40%, 20% 60%; }
+}
+@keyframes aurora-clara {
+  from { background-position: 40px 40px, 100% 0%, 0% 100%; }
+  to { background-position: 40px 40px, 60% 30%, 40% 70%; }
+}
+@keyframes anillo-flota { from { transform: translate(0, 0) rotate(0deg); } to { transform: translate(-28px, 22px) rotate(6deg); } }
+@keyframes numero-respira { from { transform: translateY(0); } to { transform: translateY(-24px); } }
+@keyframes barrido { from { clip-path: polygon(0 0, 0 0, -25% 100%, 0 100%); } to { clip-path: polygon(0 0, 130% 0, 100% 100%, -25% 100%); } }
+@keyframes entra-fuerte { from { opacity: 0; transform: translateY(64px); filter: blur(10px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes subraya { from { background-size: 0% 6px; } to { background-size: 100% 6px; } }
+
+.titulo-accion em { background: linear-gradient(var(--marca-senal-relleno), var(--marca-senal-relleno)) no-repeat 0 100% / 100% 6px; padding-bottom: 4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lamina.activa { animation: barrido 0.75s var(--marca-movimiento-curva-entrada) both; }
+  .lamina.oscuro:not(.solido).activa { animation: barrido 0.75s var(--marca-movimiento-curva-entrada) both, aurora-oscura 14s ease-in-out 0.75s infinite alternate; }
+  .lamina.claro.activa { animation: barrido 0.75s var(--marca-movimiento-curva-entrada) both, aurora-clara 16s ease-in-out 0.75s infinite alternate; }
+  .portada.activa::before, .cierre.activa::before { animation: anillo-flota 9s ease-in-out infinite alternate; }
+  .portada.activa::after, .cierre.activa::after { animation: anillo-flota 11s ease-in-out infinite alternate-reverse; }
+  .separador.solido.activa .numero { animation: numero-respira 7s ease-in-out infinite alternate; }
+  .lamina.activa .kicker, .lamina.activa .numero-grande { animation: entra-fuerte 0.9s var(--marca-movimiento-curva-entrada) 0.35s both; }
+  .lamina.activa h1, .lamina.activa h2, .lamina.activa blockquote { animation: entra-fuerte 0.9s var(--marca-movimiento-curva-entrada) 0.5s both; }
+  .lamina.activa .subtitulo { animation: entra-fuerte 0.9s var(--marca-movimiento-curva-entrada) 0.7s both; }
+  .lamina.activa .cuerpo { animation: entra-fuerte 0.9s var(--marca-movimiento-curva-entrada) 0.9s both; }
+  .lamina.activa .titulo-accion em { animation: subraya 0.8s var(--marca-movimiento-curva-entrada) 1.1s both; }
+  .estatico .lamina, .estatico .lamina *, .estatico .lamina::before, .estatico .lamina::after { animation: none !important; }
+}
+@media print { .lamina, .lamina *, .lamina::before, .lamina::after { animation: none !important; clip-path: none !important; } }
+
+/* Separador sólido: trama de rombos translúcida y un velo de luz, para que no se vea plano */
+.separador.solido {
+  background-image:
+    radial-gradient(ellipse at 85% 0%, color-mix(in oklch, var(--marca-violeta-400) 40%, transparent), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, color-mix(in oklch, var(--marca-azul-400) 45%, transparent), transparent 55%),
+    repeating-linear-gradient(45deg, color-mix(in oklch, var(--marca-marca-sobre-fuerte) 7%, transparent) 0 2px, transparent 2px 36px),
+    repeating-linear-gradient(-45deg, color-mix(in oklch, var(--marca-marca-sobre-fuerte) 7%, transparent) 0 2px, transparent 2px 36px);
+  background-size: 140% 140%, 140% 140%, auto, auto;
+  background-position: 100% 0%, 0% 100%, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+}
+@keyframes trama-solida {
+  from { background-position: 100% 0%, 0% 100%, 0 0, 0 0; }
+  to { background-position: 60% 30%, 40% 70%, 72px 72px, -72px 72px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .separador.solido.activa { animation: barrido 0.75s var(--marca-movimiento-curva-entrada) both, trama-solida 24s linear 0.75s infinite alternate; }
+}
+.separador.solido .numero { opacity: 1; color: color-mix(in srgb, var(--marca-marca-sobre-fuerte) 20%, var(--marca-marca-fuerte)); z-index: 1; }
+</style>
+</head>
+<body>
+<!-- Plantilla de presentación con datos de ejemplo. Reglas: fundamentos/diapositivas.md.
+     Cada lámina: data-tipo, título de acción (h2.titulo-accion), una evidencia, fuente y número de página.
+     Modo: "oscuro dark" para láminas oscuras, "claro" con data-theme="light" para las claras. -->
+<main class="escenario">
+
+  <section class="lamina portada oscuro dark fondo-aurora" data-tipo="portada">
+    <div class="kicker">Datos de ejemplo · 2026-11-14</div>
+    <h1>Radar tecnológico, semana 46</h1>
+    <p class="subtitulo">Qué se discute en inteligencia artificial y qué conviene profundizar</p>
+    <div class="firma">JuanFeDS<i>.</i></div>
+  </section>
+
+  <section class="lamina claro" data-theme="light" data-tipo="resumen-ejecutivo" data-seccion="Hallazgos">
+    <h2 class="titulo-accion">Dos entidades concentran <em>dos tercios</em> de la conversación y una tercera despega</h2>
+    <p class="subtitulo">Resumen ejecutivo: el argumento completo en cinco títulos</p>
+    <div class="cuerpo">
+      <ol class="lista-numerada">
+        <li data-paso="1"><span>Agentes y RAG suman dos de cada tres menciones de la semana</span><span class="ref">p. 4</span></li>
+        <li data-paso="2"><span>MCP multiplicó por ocho sus menciones en seis semanas</span><span class="ref">p. 5</span></li>
+        <li data-paso="3"><span>Las cinco entidades principales crecen, y MCP al doble de ritmo</span><span class="ref">p. 6</span></li>
+        <li data-paso="4"><span>Hacker News y GitHub aportan casi nueve de cada diez menciones de MCP</span><span class="ref">p. 8</span></li>
+        <li data-paso="5"><span><b>Proponemos profundizar en MCP ahora</b> y revisar la taxonomía cada mes</span><span class="ref">p. 10</span></li>
+      </ol>
+    </div>
+    <div class="pie"><span class="fuente"></span><span class="pagina"></span></div>
+  </section>
+
+  <section class="lamina separador oscuro dark solido" data-tipo="separador" data-seccion="Hallazgos">
+    <div class="numero">01</div>
+    <h2>Dónde está la conversación</h2>
+  </section>
+
+  <section class="lamina claro" data-theme="light" data-tipo="grafico" data-seccion="Hallazgos">
+    <h2 class="titulo-accion">Agentes y RAG suman <em>2.186 de las 3.336</em> menciones de la semana</h2>
+    <p class="subtitulo">Menciones ponderadas por entidad, semana 46</p>
+    <div class="cuerpo">
+      <div class="evidencia">
+        <div class="grafico" data-receta="barras-horizontales"></div>
+        <ul class="llamadas">
+          <li data-paso="1"><b>66 %</b>Agentes y RAG juntos</li>
+          <li data-paso="2"><b>311</b>MCP ya es la tercera entidad, por encima de todas las demás</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie"><span class="fuente">Fuente: arXiv, Hacker News y GitHub (2026-11-08 a 2026-11-14); radar tecnológico. Datos de ejemplo.</span><span class="pagina"></span></div>
+  </section>
+
+  <section class="lamina claro" data-theme="light" data-tipo="grafico" data-seccion="Hallazgos">
+    <h2 class="titulo-accion">MCP multiplicó <em>por ocho</em> sus menciones en seis semanas</h2>
+    <p class="subtitulo">Menciones ponderadas por semana, semanas 41 a 46</p>
+    <div class="cuerpo">
+      <div class="evidencia">
+        <div class="grafico" data-receta="linea"></div>
+        <ul class="llamadas">
+          <li data-paso="1"><b>×7,8</b>MCP pasó de 40 a 311 menciones</li>
+          <li data-paso="2"><b>Agentes</b>crece de forma sostenida; RAG se mantiene plano</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie"><span class="fuente">Fuente: arXiv, Hacker News y GitHub (2026-10-11 a 2026-11-14); radar tecnológico. Datos de ejemplo.</span><span class="pagina"></span></div>
+  </section>
+
+  <section class="lamina claro" data-theme="light" data-tipo="tabla" data-seccion="Hallazgos">
+    <h2 class="titulo-accion">Las cinco entidades principales crecen, y MCP lo hace <em>al doble de ritmo</em> que Agentes</h2>
+    <p class="subtitulo">Menciones y cambio semanal por entidad, semana 46</p>
+    <div class="cuerpo tabla-lamina">
+      <div class="evidencia">
+        <div class="grafico" data-receta="tabla" style="min-height:0"></div>
+        <ul class="llamadas">
+          <li data-paso="1"><b>×2,1</b>el ritmo de MCP frente al de Agentes</li>
+          <li data-paso="2"><b>5 de 5</b>entidades crecen esta semana</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie"><span class="fuente">Fuente: arXiv, Hacker News y GitHub (2026-11-08 a 2026-11-14); radar tecnológico. Datos de ejemplo.</span><span class="pagina"></span></div>
+  </section>
+
+  <section class="lamina cifra oscuro dark" data-tipo="cifra" data-seccion="Hallazgos">
+    <div class="numero-grande" data-hasta="39" data-prefijo="+" data-sufijo=" %">+39 %</div>
+    <h2>MCP crece 39 % en una semana, de 224 a 311 menciones</h2>
+    <div class="pie"><span class="fuente">Fuente: arXiv, Hacker News y GitHub (semanas 45 y 46); radar tecnológico. Datos de ejemplo.</span><span class="pagina"></span></div>
+  </section>
+
+  <section class="lamina claro" data-theme="light" data-tipo="dos-columnas" data-seccion="Hallazgos">
+    <h2 class="titulo-accion">Hacker News y GitHub aportan <em>casi nueve de cada diez</em> menciones de MCP</h2>
+    <p class="subtitulo">Procedencia de las 311 menciones de MCP, semana 46</p>
+    <div class="cuerpo">
+      <div class="columnas">
+        <div><h3>Proporción</h3><div class="grafico" data-receta="unidades" data-datos='{"total":100,"destacadas":87,"ancho":20,"frase":"87 de cada 100 menciones de MCP vienen de Hacker News y GitHub"}' style="min-height:0"></div></div>
+        <div><h3>Por fuente</h3><div class="grafico" data-receta="barras-horizontales" data-datos='{"categorias":["Hacker News","GitHub","arXiv"],"valores":[150,121,40],"resaltar":[0,1]}'></div></div>
+      </div>
+    </div>
+    <div class="pie"><span class="fuente">Fuente: arXiv, Hacker News y GitHub (2026-11-08 a 2026-11-14); radar tecnológico. Datos de ejemplo.</span><span class="pagina"></span></div>
+  </section>
+
+  <section class="lamina separador oscuro dark solido" data-tipo="separador" data-seccion="Propuesta">
+    <div class="numero">02</div>
+    <h2>Qué proponemos</h2>
+  </section>
+
+  <section class="lamina claro" data-theme="light" data-tipo="recomendaciones" data-seccion="Propuesta">
+    <h2 class="titulo-accion">Proponemos <em>profundizar en MCP ahora</em> y revisar la taxonomía cada mes</h2>
+    <p class="subtitulo">Tres acciones, en orden de prioridad</p>
+    <div class="cuerpo">
+      <ol class="lista-numerada sin-ref">
+        <li data-paso="1"><span><b>Profundizar</b> en MCP con una investigación de dos rondas antes de que se estabilice</span></li>
+        <li data-paso="2"><span><b>Mantener</b> el radar semanal y aprobar los candidatos nuevos de entidades cada mes</span></li>
+        <li data-paso="3"><span><b>Medir</b> la utilidad del resumen con la marca de útil o no útil de cada elemento</span></li>
+      </ol>
+    </div>
+    <div class="pie"><span class="fuente"></span><span class="pagina"></span></div>
+  </section>
+
+  <section class="lamina cierre oscuro dark fondo-aurora" data-tipo="cierre">
+    <div class="kicker">Decisión que pedimos</div>
+    <h2>¿Profundizamos en MCP esta semana?</h2>
+    <p class="subtitulo">Con tu visto bueno, la primera ronda estaría lista en cinco días</p>
+  </section>
+
+  <section class="lamina claro apendice" data-theme="light" data-tipo="apendice" data-seccion="Apéndice">
+    <div class="etiqueta-apendice">Apéndice</div>
+    <h2 class="titulo-accion">El radar mide menciones, no importancia: tres límites del método</h2>
+    <div class="cuerpo">
+      <ul class="lista-numerada sin-ref">
+        <li><span>Una entidad muy discutida puede ser poco usada.</span></li>
+        <li><span>Con seis semanas de historia, los estados de tendencia aún no tienen línea base.</span></li>
+        <li><span>Las fuentes en inglés pesan más que las demás.</span></li>
+      </ul>
+    </div>
+    <div class="pie"><span class="fuente">Fuente: documento de diseño del radar tecnológico (RFC-012). Datos de ejemplo.</span><span class="pagina"></span></div>
+  </section>
+
+  <section class="lamina claro apendice" data-theme="light" data-tipo="apendice" data-seccion="Apéndice">
+    <div class="etiqueta-apendice">Apéndice</div>
+    <h2 class="titulo-accion">De 3.336 elementos recogidos, solo 60 llegan al resumen semanal</h2>
+    <p class="subtitulo">Etapas del filtrado, semana 46</p>
+    <div class="cuerpo"><div class="grafico" data-receta="embudo"></div></div>
+    <div class="pie"><span class="fuente">Fuente: radar tecnológico, semana 46. Datos de ejemplo.</span><span class="pagina"></span></div>
+  </section>
+
+</main>
+
+<script data-echarts src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script>
+/* Marca v0.6.0. Generado por `python -m marca construir`: no editar a mano.
+   Uso: MarcaGraficos.registrar(echarts);
+   echarts.init(nodo, MarcaGraficos.nombreTema(oscuro)).
+   El tema independiente de librería está en MarcaGraficos.tema. */
+(function (global) {
+  "use strict";
+  var TEMA = {
+  "paletas": {
+    "categorica": [
+      "#2a5dfa",
+      "#ffbc36",
+      "#4eccd3",
+      "#d13d91",
+      "#bd7fe8",
+      "#137738",
+      "#d24c49",
+      "#53be70"
+    ],
+    "seriesFiables": 6,
+    "secuencial": [
+      "#dde8ff",
+      "#c0d4ff",
+      "#99baff",
+      "#6e9aff",
+      "#487bff",
+      "#1842d2",
+      "#041783"
+    ],
+    "divergente": [
+      "#1842d2",
+      "#487bff",
+      "#99baff",
+      "#e1e8f7",
+      "#f5aa00",
+      "#b97600",
+      "#7d4c00"
+    ]
+  },
+  "modos": {
+    "claro": {
+      "fondo": "#f7faff",
+      "superficie": "#ffffff",
+      "elevado": "#eff5ff",
+      "texto": "#282e39",
+      "textoSecundario": "#505868",
+      "textoTenue": "#666f80",
+      "borde": "#ccd4e6",
+      "bordeFuerte": "#7d8699",
+      "cuadricula": "#ccd4e6",
+      "resalte": "#285bf5",
+      "senal": "#bb78fe",
+      "apagado": "#959fb1",
+      "estados": {
+        "exito": "#006b2d",
+        "aviso": "#894400",
+        "error": "#a21921",
+        "info": "#005ca0"
+      }
+    },
+    "oscuro": {
+      "fondo": "#071027",
+      "superficie": "#0e1629",
+      "elevado": "#1a2438",
+      "texto": "#eff5ff",
+      "textoSecundario": "#b2bbcd",
+      "textoTenue": "#8a92a4",
+      "borde": "#262e3d",
+      "bordeFuerte": "#7d8699",
+      "cuadricula": "#262e3d",
+      "resalte": "#6e9aff",
+      "senal": "#bb78fe",
+      "apagado": "#666f80",
+      "estados": {
+        "exito": "#7cd591",
+        "aviso": "#f9ad00",
+        "error": "#ff8d85",
+        "info": "#68c6ff"
+      }
+    }
+  },
+  "tipografia": {
+    "familia": {
+      "titulares": "\"Bricolage Grotesque\", \"Bricolage Grotesque Variable\", system-ui, sans-serif",
+      "cuerpo": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Variable\", system-ui, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "tamano": {
+      "2xs": 10.24,
+      "xs": 12.8,
+      "base": 16,
+      "lg": 20.0,
+      "xl": 25.0
+    },
+    "peso": {
+      "normal": 400,
+      "seminegrita": 600,
+      "extranegrita": 800
+    }
+  },
+  "trazo": {
+    "linea": 3,
+    "punto": 6,
+    "borde": 1,
+    "radioBarra": 4.0
+  },
+  "margenes": {
+    "arriba": 48,
+    "derecha": 40.0,
+    "abajo": 40.0,
+    "izquierda": 48
+  },
+  "animacion": {
+    "entrada": 900,
+    "media": 300,
+    "escalonado": 70,
+    "curvaEntrada": [
+      0.2,
+      0.8,
+      0.2,
+      1
+    ]
+  }
+};
+  var TEMAS = {
+  "claro": {
+    "color": [
+      "#2a5dfa",
+      "#ffbc36",
+      "#4eccd3",
+      "#d13d91",
+      "#bd7fe8",
+      "#137738",
+      "#d24c49",
+      "#53be70"
+    ],
+    "backgroundColor": "transparent",
+    "textStyle": {
+      "fontFamily": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Variable\", system-ui, sans-serif",
+      "color": "#505868",
+      "fontSize": 12.8
+    },
+    "title": {
+      "textStyle": {
+        "fontFamily": "\"Bricolage Grotesque\", \"Bricolage Grotesque Variable\", system-ui, sans-serif",
+        "fontWeight": 800,
+        "color": "#282e39",
+        "fontSize": 20.0
+      },
+      "subtextStyle": {
+        "color": "#505868",
+        "fontFamily": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Variable\", system-ui, sans-serif"
+      }
+    },
+    "legend": {
+      "textStyle": {
+        "color": "#505868"
+      }
+    },
+    "tooltip": {
+      "backgroundColor": "#eff5ff",
+      "borderColor": "#7d8699",
+      "borderWidth": 1,
+      "textStyle": {
+        "color": "#282e39",
+        "fontFamily": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Variable\", system-ui, sans-serif"
+      },
+      "extraCssText": "box-shadow:none;"
+    },
+    "line": {
+      "lineStyle": {
+        "width": 3
+      },
+      "symbol": "circle",
+      "symbolSize": 6,
+      "smooth": false
+    },
+    "visualMap": {
+      "color": [
+        "#041783",
+        "#1842d2",
+        "#487bff",
+        "#6e9aff",
+        "#99baff",
+        "#c0d4ff",
+        "#dde8ff"
+      ]
+    },
+    "animation": true,
+    "animationDuration": 900,
+    "animationDurationUpdate": 300,
+    "animationEasing": "quarticOut",
+    "categoryAxis": {
+      "axisLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#ccd4e6"
+        }
+      },
+      "axisTick": {
+        "show": false
+      },
+      "axisLabel": {
+        "color": "#505868"
+      },
+      "splitLine": {
+        "show": false,
+        "lineStyle": {
+          "color": "#ccd4e6"
+        }
+      },
+      "nameTextStyle": {
+        "color": "#505868"
+      }
+    },
+    "valueAxis": {
+      "axisLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#ccd4e6"
+        }
+      },
+      "axisTick": {
+        "show": false
+      },
+      "axisLabel": {
+        "color": "#505868"
+      },
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#ccd4e6"
+        }
+      },
+      "nameTextStyle": {
+        "color": "#505868"
+      }
+    },
+    "logAxis": {
+      "axisLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#ccd4e6"
+        }
+      },
+      "axisTick": {
+        "show": false
+      },
+      "axisLabel": {
+        "color": "#505868"
+      },
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#ccd4e6"
+        }
+      },
+      "nameTextStyle": {
+        "color": "#505868"
+      }
+    },
+    "timeAxis": {
+      "axisLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#ccd4e6"
+        }
+      },
+      "axisTick": {
+        "show": false
+      },
+      "axisLabel": {
+        "color": "#505868"
+      },
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#ccd4e6"
+        }
+      },
+      "nameTextStyle": {
+        "color": "#505868"
+      }
+    }
+  },
+  "oscuro": {
+    "color": [
+      "#2a5dfa",
+      "#ffbc36",
+      "#4eccd3",
+      "#d13d91",
+      "#bd7fe8",
+      "#137738",
+      "#d24c49",
+      "#53be70"
+    ],
+    "backgroundColor": "transparent",
+    "textStyle": {
+      "fontFamily": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Variable\", system-ui, sans-serif",
+      "color": "#b2bbcd",
+      "fontSize": 12.8
+    },
+    "title": {
+      "textStyle": {
+        "fontFamily": "\"Bricolage Grotesque\", \"Bricolage Grotesque Variable\", system-ui, sans-serif",
+        "fontWeight": 800,
+        "color": "#eff5ff",
+        "fontSize": 20.0
+      },
+      "subtextStyle": {
+        "color": "#b2bbcd",
+        "fontFamily": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Variable\", system-ui, sans-serif"
+      }
+    },
+    "legend": {
+      "textStyle": {
+        "color": "#b2bbcd"
+      }
+    },
+    "tooltip": {
+      "backgroundColor": "#1a2438",
+      "borderColor": "#7d8699",
+      "borderWidth": 1,
+      "textStyle": {
+        "color": "#eff5ff",
+        "fontFamily": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Variable\", system-ui, sans-serif"
+      },
+      "extraCssText": "box-shadow:none;"
+    },
+    "line": {
+      "lineStyle": {
+        "width": 3
+      },
+      "symbol": "circle",
+      "symbolSize": 6,
+      "smooth": false
+    },
+    "visualMap": {
+      "color": [
+        "#041783",
+        "#1842d2",
+        "#487bff",
+        "#6e9aff",
+        "#99baff",
+        "#c0d4ff",
+        "#dde8ff"
+      ]
+    },
+    "animation": true,
+    "animationDuration": 900,
+    "animationDurationUpdate": 300,
+    "animationEasing": "quarticOut",
+    "categoryAxis": {
+      "axisLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#262e3d"
+        }
+      },
+      "axisTick": {
+        "show": false
+      },
+      "axisLabel": {
+        "color": "#b2bbcd"
+      },
+      "splitLine": {
+        "show": false,
+        "lineStyle": {
+          "color": "#262e3d"
+        }
+      },
+      "nameTextStyle": {
+        "color": "#b2bbcd"
+      }
+    },
+    "valueAxis": {
+      "axisLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#262e3d"
+        }
+      },
+      "axisTick": {
+        "show": false
+      },
+      "axisLabel": {
+        "color": "#b2bbcd"
+      },
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#262e3d"
+        }
+      },
+      "nameTextStyle": {
+        "color": "#b2bbcd"
+      }
+    },
+    "logAxis": {
+      "axisLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#262e3d"
+        }
+      },
+      "axisTick": {
+        "show": false
+      },
+      "axisLabel": {
+        "color": "#b2bbcd"
+      },
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#262e3d"
+        }
+      },
+      "nameTextStyle": {
+        "color": "#b2bbcd"
+      }
+    },
+    "timeAxis": {
+      "axisLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#262e3d"
+        }
+      },
+      "axisTick": {
+        "show": false
+      },
+      "axisLabel": {
+        "color": "#b2bbcd"
+      },
+      "splitLine": {
+        "show": true,
+        "lineStyle": {
+          "color": "#262e3d"
+        }
+      },
+      "nameTextStyle": {
+        "color": "#b2bbcd"
+      }
+    }
+  }
+};
+  function reducirMovimiento() {
+    return global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+  function registrar(echarts) {
+    echarts.registerTheme("marca-claro", TEMAS.claro);
+    echarts.registerTheme("marca-oscuro", TEMAS.oscuro);
+  }
+  function nombreTema(oscuro) {
+    return oscuro ? "marca-oscuro" : "marca-claro";
+  }
+  function opciones(base) {
+    var resultado = Object.assign({}, base);
+    if (reducirMovimiento()) {
+      resultado.animation = false;
+    } else {
+      resultado.animationDelay = function (indice) {
+        return indice * TEMA.animacion.escalonado;
+      };
+    }
+    return resultado;
+  }
+  global.MarcaGraficos = {
+    tema: TEMA, temas: TEMAS, registrar: registrar,
+    nombreTema: nombreTema, opciones: opciones
+  };
+})(window);
+</script>
+<script>
+/* Recetas de gráficos de la marca (RFC-011, H2).
+   El set sale de Storytelling with Data (Cole Nussbaumer Knaflic): los 12 gráficos base del libro
+   más cinco complementarios de su guía de gráficos. Cada receta sigue las reglas de
+   fundamentos/dataviz.md: una cosa resaltada y el resto atenuado, etiquetado directo, sin leyenda,
+   sin rejilla innecesaria, sin 3D, sin dona/pastel y sin eje secundario.
+
+   Requiere ECharts y dist/marca-graficos.js. Uso:
+     const receta = RecetasMarca.porId('barras-horizontales');
+     if (receta.tipo === 'echarts') grafico.setOption(MarcaGraficos.opciones(receta.opcion(modo)));
+     else contenedor.innerHTML = receta.html();
+   `modo` es MarcaGraficos.tema.modos.claro o .oscuro. Cada receta trae `ejemplo` con la forma
+   de los datos y recibe los suyos como segundo argumento. */
+(function (global) {
+  "use strict";
+
+  var formato = new Intl.NumberFormat("es", { useGrouping: "always" });
+  var num = function (valor) { return formato.format(valor); };
+  var tema = function () { return global.MarcaGraficos.tema; };
+  var mono = function () { return tema().tipografia.familia.mono; };
+
+  function mezclar(hexA, hexB, parte) {
+    function canal(hex, inicio) { return parseInt(hex.slice(inicio, inicio + 2), 16); }
+    var salida = [1, 3, 5].map(function (inicio) {
+      var valor = Math.round(canal(hexA, inicio) * (1 - parte) + canal(hexB, inicio) * parte);
+      return valor.toString(16).padStart(2, "0");
+    });
+    return "#" + salida.join("");
+  }
+  function grises(modo) {
+    return { oscuro: modo.apagado, claro: mezclar(modo.apagado, modo.fondo, 0.5), muyClaro: mezclar(modo.apagado, modo.fondo, 0.75) };
+  }
+
+  function luminancia(hex) {
+    var canales = [1, 3, 5].map(function (inicio) {
+      var valor = parseInt(hex.slice(inicio, inicio + 2), 16) / 255;
+      return valor <= 0.03928 ? valor / 12.92 : Math.pow((valor + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * canales[0] + 0.7152 * canales[1] + 0.0722 * canales[2];
+  }
+  function razonContraste(hexA, hexB) {
+    var a = luminancia(hexA); var b = luminancia(hexB);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  }
+  /* Texto blanco o azul noche, el que mejor contraste dé sobre el relleno (a mitad de la escala ninguno llega a 4,5:1 con el texto normal). */
+  function textoSobre(relleno) {
+    var claro = tema().modos.claro.superficie; var oscuro = tema().modos.oscuro.fondo;
+    return razonContraste(relleno, claro) >= razonContraste(relleno, oscuro) ? claro : oscuro;
+  }
+  /* Radio de las esquinas solo en el extremo libre de una barra (nunca entre segmentos apilados). */
+  function radio() { return tema().trazo.radioBarra; }
+  function extremo(horizontal) { var r = radio(); return horizontal ? [0, r, r, 0] : [r, r, 0, 0]; }
+  /* Datos de una serie apilada: solo el último segmento de cada categoría lleva esquinas redondeadas. */
+  function apilado(todas, indiceSerie, horizontal) {
+    return todas[indiceSerie].map(function (valor, categoria) {
+      var ultimo = -1;
+      todas.forEach(function (serie, i) { if (serie[categoria] != null && serie[categoria] > 0) { ultimo = i; } });
+      return { value: valor, itemStyle: { borderRadius: ultimo === indiceSerie ? extremo(horizontal) : 0 } };
+    });
+  }
+  /* Color intermedio de una escala ordenada para un valor normalizado entre 0 y 1. */
+  function colorEscala(escala, parte) {
+    var posicion = Math.min(Math.max(parte, 0), 1) * (escala.length - 1); var i = Math.min(Math.floor(posicion), escala.length - 2);
+    return mezclar(escala[i], escala[i + 1], posicion - i);
+  }
+
+  var ENTIDADES = ["Agentes", "RAG", "MCP", "Razonamiento", "Multimodal", "Evaluación", "Cuantización"];
+  var MENCIONES = [1284, 902, 311, 268, 254, 190, 127];
+  var SEMANAS = ["S41", "S42", "S43", "S44", "S45", "S46"];
+  var SERIES = {
+    Agentes: [980, 1040, 1105, 1170, 1230, 1284],
+    RAG: [880, 890, 895, 900, 898, 902],
+    MCP: [40, 62, 95, 150, 224, 311],
+    Razonamiento: [180, 205, 220, 240, 255, 268]
+  };
+
+  function ejes(modo) {
+    return {
+      cat: { type: "category", axisLine: { lineStyle: { color: modo.bordeFuerte } }, axisTick: { show: false }, axisLabel: { color: modo.textoSecundario } },
+      valorOculto: { type: "value", show: false, splitLine: { show: false } }
+    };
+  }
+
+  var RECETAS = [];
+  function agregar(receta) { RECETAS.push(receta); }
+
+  /* ---------- Set base: los 12 del libro ---------- */
+
+  agregar({
+    id: "texto-simple", nombre: "Texto simple", grupo: "base", frecuencia: 8, tipo: "html",
+    cuando: "Una o dos cifras que la audiencia debe llevarse. Un número grande vale más que un gráfico.",
+    ejemplo: { cifra: "+39 %", frase: "MCP frente a la semana anterior", contexto: "de 224 a 311 menciones ponderadas" },
+    html: function (d) {
+      d = d || this.ejemplo;
+      return '<div style="padding:1.2rem 0"><div style="font-family:var(--marca-tipografia-familia-titulares);font-weight:800;font-size:4.2rem;line-height:1;letter-spacing:-.03em;color:var(--marca-marca-texto)">' + d.cifra + '</div>' +
+        '<div style="margin-top:.6rem;font-size:1.15rem;font-weight:600">' + d.frase + '</div>' +
+        '<div style="margin-top:.2rem;color:var(--marca-texto-tenue);font-size:.85rem">' + d.contexto + '</div></div>';
+    }
+  });
+
+  agregar({
+    id: "tabla", nombre: "Tabla", grupo: "base", frecuencia: 1, tipo: "html",
+    cuando: "Cuando la audiencia va a buscar valores concretos, o hay varias unidades de medida a la vez.",
+    ejemplo: { filas: [["Agentes", 1284, "+18,2 %", "en alza"], ["RAG", 902, "+2,1 %", "estable"], ["MCP", 311, "+38,8 %", "emergente"], ["Razonamiento", 268, "+5,1 %", "estable"], ["Multimodal", 254, "+2,6 %", "estable"]], resaltar: 2 },
+    html: function (d) {
+      d = d || this.ejemplo;
+      var celda = 'padding:.45rem .6rem;border-bottom:1px solid var(--marca-borde-suave);';
+      var encabezado = '<tr style="color:var(--marca-texto-tenue);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase"><th style="' + celda + 'text-align:left;font-weight:600">Entidad</th><th style="' + celda + 'text-align:right;font-weight:600">Menciones</th><th style="' + celda + 'text-align:right;font-weight:600">Cambio</th><th style="' + celda + 'text-align:left;font-weight:600">Estado</th></tr>';
+      var filas = d.filas.map(function (fila, i) {
+        var fondo = i === d.resaltar ? "background:var(--marca-marca-suave);color:var(--marca-marca-sobre-suave);font-weight:700;" : "";
+        return '<tr style="' + fondo + '"><td style="' + celda + '">' + fila[0] + '</td><td style="' + celda + "text-align:right;font-family:var(--marca-tipografia-familia-mono)\">" + num(fila[1]) + '</td><td style="' + celda + "text-align:right;font-family:var(--marca-tipografia-familia-mono)\">" + fila[2] + '</td><td style="' + celda + '">' + fila[3] + '</td></tr>';
+      }).join("");
+      return '<table style="width:100%;border-collapse:collapse;font-size:.88rem">' + encabezado + filas + "</table>";
+    }
+  });
+
+  agregar({
+    id: "mapa-de-calor", nombre: "Mapa de calor", grupo: "base", frecuencia: 3, tipo: "echarts",
+    cuando: "Ver patrones en una tabla grande: dónde está lo alto y lo bajo entre dos categorías.",
+    ejemplo: { filas: ["Agentes", "RAG", "MCP", "Razonamiento", "Multimodal"], columnas: SEMANAS, valores: [[62, 70, 74, 80, 88, 96], [60, 61, 61, 62, 61, 62], [4, 8, 14, 30, 58, 100], [30, 34, 36, 40, 44, 46], [28, 31, 33, 35, 37, 40]] },
+    opcion: function (modo, d) {
+      d = d || this.ejemplo; var datos = []; var escala = tema().paletas.secuencial;
+      var plano = [].concat.apply([], d.valores); var minimo = Math.min.apply(null, plano); var maximo = Math.max.apply(null, plano);
+      d.valores.forEach(function (fila, i) {
+        fila.forEach(function (valor, j) {
+          var relleno = colorEscala(escala, (valor - minimo) / (maximo - minimo || 1));
+          datos.push({ value: [j, i, valor], itemStyle: { color: relleno }, label: { color: textoSobre(relleno) } });
+        });
+      });
+      return {
+        grid: { top: 6, right: 8, bottom: 26, left: 8, containLabel: true },
+        xAxis: { type: "category", data: d.columnas, axisLine: { show: false }, axisTick: { show: false }, splitLine: { show: false } },
+        yAxis: { type: "category", data: d.filas, inverse: true, axisLine: { show: false }, axisTick: { show: false }, splitLine: { show: false } },
+        series: [{ type: "heatmap", data: datos, itemStyle: { borderColor: modo.fondo, borderWidth: 3, borderRadius: 3 }, label: { show: true, fontFamily: mono(), fontSize: 11 } }]
+      };
+    }
+  });
+
+  agregar({
+    id: "dispersion", nombre: "Dispersión", grupo: "base", frecuencia: 1, tipo: "echarts",
+    cuando: "Ver la relación entre dos medidas y detectar atípicos. Se resalta un grupo o un punto.",
+    ejemplo: { nombres: ["Agentes", "MCP", "RAG"], grupos: [[[1284, 18], [902, 2], [268, 5], [254, 3], [190, -4], [127, -12]], [[150, 6], [210, -3], [310, 39], [95, 12], [60, 9], [75, 7]], [[560, 8], [420, 4], [380, -2], [700, 10], [510, 1], [330, 6]]], resaltar: 1, etiquetas: ["MCP"] },
+    opcion: function (modo, d) {
+      d = d || this.ejemplo; var g = grises(modo);
+      var series = d.grupos.map(function (puntos, i) {
+        var activo = i === d.resaltar;
+        return { type: "scatter", name: d.nombres[i], data: puntos, symbolSize: activo ? 11 : 8, z: activo ? 3 : 2, itemStyle: { color: activo ? modo.resalte : g.oscuro, opacity: activo ? 1 : 0.55 },
+          label: activo ? { show: true, position: "right", color: modo.resalte, fontWeight: 700, formatter: function (p) { return p.dataIndex === 2 ? d.nombres[i] : ""; } } : { show: false } };
+      });
+      return {
+        grid: { top: 10, right: 40, bottom: 34, left: 46 },
+        xAxis: { type: "value", name: "menciones", nameLocation: "middle", nameGap: 22, splitLine: { show: false } },
+        yAxis: { type: "value", name: "cambio semanal (%)", nameGap: 12 },
+        series: series
+      };
+    }
+  });
+
+  agregar({
+    id: "linea", nombre: "Línea", grupo: "base", frecuencia: 16, tipo: "echarts",
+    cuando: "Series continuas en el tiempo. Una línea resaltada, el resto en gris, con el nombre al final.",
+    ejemplo: { semanas: SEMANAS, series: SERIES, resaltar: "MCP" },
+    opcion: function (modo, d) {
+      d = d || this.ejemplo; var g = grises(modo); var e = ejes(modo);
+      return {
+        grid: { top: 10, right: 92, bottom: 24, left: 8, containLabel: true },
+        xAxis: Object.assign({ data: d.semanas, boundaryGap: false }, e.cat),
+        yAxis: { type: "value", axisLine: { show: false }, axisLabel: { formatter: num } },
+        series: Object.keys(d.series).map(function (nombre) {
+          var activo = nombre === d.resaltar; var color = activo ? modo.resalte : g.oscuro;
+          return { type: "line", name: nombre, data: d.series[nombre], color: color, lineStyle: { color: color, width: activo ? 4 : 2.5 }, itemStyle: { color: color }, symbolSize: activo ? 7 : 5, z: activo ? 3 : 2,
+            endLabel: { show: true, formatter: "{a}", color: activo ? color : modo.textoSecundario, fontWeight: 700 }, labelLayout: { moveOverlap: "shiftY" } };
+        })
+      };
+    }
+  });
+
+  agregar({
+    id: "slopegraph", nombre: "Slopegraph", grupo: "base", frecuencia: 8, tipo: "echarts",
+    cuando: "Comparar dos momentos entre varias categorías: quién sube, quién baja y cuánto.",
+    ejemplo: { desde: "S41", hasta: "S46", series: { Agentes: [980, 1284], RAG: [880, 902], Razonamiento: [180, 268], MCP: [40, 311] }, resaltar: "MCP" },
+    opcion: function (modo, d) {
+      d = d || this.ejemplo; var g = grises(modo);
+      return {
+        grid: { top: 14, right: 130, bottom: 24, left: 130 },
+        xAxis: { type: "category", data: [d.desde, d.hasta], boundaryGap: false, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: modo.textoSecundario, fontWeight: 700 } },
+        yAxis: { type: "value", show: false, splitLine: { show: false } },
+        series: Object.keys(d.series).map(function (nombre) {
+          var activo = nombre === d.resaltar; var color = activo ? modo.resalte : g.oscuro; var v = d.series[nombre];
+          var rotulo = { show: true, color: activo ? color : modo.textoSecundario, fontWeight: activo ? 700 : 500, fontFamily: mono(), fontSize: 11 };
+          return { type: "line", name: nombre, color: color, lineStyle: { color: color, width: activo ? 4 : 2.5 }, itemStyle: { color: color }, symbolSize: 7, z: activo ? 3 : 2,
+            data: [{ value: v[0], label: Object.assign({ position: "left", formatter: nombre + "  " + num(v[0]) }, rotulo) }, { value: v[1], label: Object.assign({ position: "right", formatter: num(v[1]) + "  " + nombre }, rotulo) }],
+            labelLayout: { moveOverlap: "shiftY" } };
+        })
+      };
+    }
+  });
+
+  agregar({
+    id: "barras-verticales", nombre: "Barras verticales", grupo: "base", frecuencia: 10, tipo: "echarts",
+    cuando: "Pocas categorías o periodos, y el valor importa. Siempre parten de cero.",
+    ejemplo: { categorias: SEMANAS, valores: [1900, 1992, 2095, 2220, 2352, 2497], resaltar: [5] },
+    opcion: function (modo, d) {
+      d = d || this.ejemplo; var g = grises(modo); var e = ejes(modo);
+      return {
+        grid: { top: 26, right: 8, bottom: 24, left: 8 },
+        xAxis: Object.assign({ data: d.categorias }, e.cat), yAxis: e.valorOculto,
+        series: [{ type: "bar", barWidth: "58%", itemStyle: { borderRadius: extremo(false) }, data: d.valores.map(function (v, i) { return { value: v, itemStyle: { color: d.resaltar.indexOf(i) >= 0 ? modo.resalte : g.oscuro } }; }),
+          label: { show: true, position: "top", color: modo.texto, fontFamily: mono(), fontSize: 11, formatter: function (p) { return num(p.value); } } }]
+      };
+    }
+  });
+
+  agregar({
+    id: "barras-verticales-apiladas", nombre: "Barras verticales apiladas", grupo: "base", frecuencia: 8, tipo: "echarts",
+    cuando: "Las partes de un total a lo largo del tiempo. Resalta una sola parte, la que va pegada a la base.",
+    ejemplo: { categorias: SEMANAS, series: { MCP: SERIES.MCP, Razonamiento: SERIES.Razonamiento, RAG: SERIES.RAG }, resaltar: "MCP" },
+    opcion: function (modo, d) {
+      d = d || this.ejemplo; var g = grises(modo); var e = ejes(modo); var grisesLista = [g.oscuro, g.claro, g.muyClaro]; var tono = 0;
+      var nombres = Object.keys(d.series); var todas = nombres.map(function (n) { return d.series[n]; });
+      return {
+        grid: { top: 10, right: 78, bottom: 24, left: 8 },
+        xAxis: Object.assign({ data: d.categorias }, e.cat), yAxis: e.valorOculto,
+        series: nombres.map(function (nombre, indice) {
+          var activo = nombre === d.resaltar; var color = activo ? modo.resalte : grisesLista[tono++ % 3];
+          return { type: "bar", name: nombre, stack: "total", barWidth: "56%", data: apilado(todas, indice, false), itemStyle: { color: color, borderColor: modo.fondo, borderWidth: 1 },
+            label: { show: true, position: "right", distance: 6, color: activo ? color : modo.textoSecundario, fontWeight: 700, formatter: function (p) { return p.dataIndex === d.categorias.length - 1 ? nombre : ""; }, fontSize: 11 } };
+        })
+      };
+    }
+  });
+
+  agregar({
+    id: "cascada", nombre: "Cascada", grupo: "base", frecuencia: 2, tipo: "echarts",
+    cuando: "Explicar cómo se llega de un valor inicial a uno final: qué sumó y qué restó.",
+    ejemplo: { inicio: ["S45", 3000], pasos: [["Agentes", 54], ["RAG", 4], ["MCP", 87], ["Razonamiento", -9], ["Otros", 200]], fin: "S46", resaltar: "MCP" },
+    opcion: function (modo, d) {
+      d = d || this.ejemplo; var g = grises(modo); var acumulado = d.inicio[1]; var categorias = [d.inicio[0]]; var base = [0]; var sube = [null]; var baja = [null]; var clave = [null]; var total = [d.inicio[1]];
+      d.pasos.forEach(function (paso) {
+        categorias.push(paso[0]); total.push(null);
+        var siguiente = acumulado + paso[1];
+        base.push(Math.min(acumulado, siguiente));
+        sube.push(paso[1] > 0 && paso[0] !== d.resaltar ? paso[1] : null); clave.push(paso[0] === d.resaltar ? paso[1] : null); baja.push(paso[1] < 0 ? -paso[1] : null);
+        acumulado = siguiente;
+      });
+      categorias.push(d.fin); base.push(0); sube.push(null); baja.push(null); clave.push(null); total.push(acumulado);
+      var e = ejes(modo);
+      var suave = { borderRadius: 2 };
+      function rotulo(color, signo) { return { show: true, position: "top", color: color, fontFamily: mono(), fontSize: 11, formatter: function (p) { return p.value == null ? "" : signo + num(p.value); } }; }
+      return {
+        grid: { top: 26, right: 8, bottom: 24, left: 8 },
+        xAxis: Object.assign({ data: categorias }, e.cat, { axisLabel: { color: modo.textoSecundario, interval: 0, fontSize: 10 } }), yAxis: { type: "value", show: false, min: d.inicio[1] * 0.9, splitLine: { show: false } },
+        series: [
+          { type: "bar", stack: "c", silent: true, data: base, itemStyle: { color: "transparent" } },
+          { type: "bar", stack: "c", name: "total", data: total, barWidth: "58%", itemStyle: Object.assign({ color: modo.texto }, suave), label: { show: true, position: "top", color: modo.texto, fontFamily: mono(), fontSize: 11, formatter: function (p) { return p.value == null ? "" : num(p.value); } } },
+          { type: "bar", stack: "c", name: "suma", data: sube, itemStyle: Object.assign({ color: g.oscuro }, suave), label: rotulo(modo.textoSecundario, "+") },
+          { type: "bar", stack: "c", name: "clave", data: clave, itemStyle: Object.assign({ color: modo.resalte }, suave), label: rotulo(modo.resalte, "+") },
+          { type: "bar", stack: "c", name: "resta", data: baja, itemStyle: Object.assign({ color: modo.estados.error }, suave), label: rotulo(modo.estados.error, "−") }
+        ]
+      };
+    }
+  });
+
+  agregar({
+    id: "barras-horizontales", nombre: "Barras horizontales", grupo: "base", frecuencia: 27, tipo: "echarts",
+    cuando: "La opción por defecto: comparar categorías, sobre todo con nombres largos. Ordenadas y desde cero.",
+    ejemplo: { categorias: ENTIDADES, valores: MENCIONES, resaltar: [0, 1] },
+    opcion: function (modo, d) {
+      d = d || this.ejemplo; var g = grises(modo);
+      return {
+        grid: { top: 6, right: 48, bottom: 6, left: 8, containLabel: true },
+        xAxis: { type: "value", show: false, splitLine: { show: false } },
+        yAxis: { type: "category", inverse: true, data: d.categorias, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: modo.texto, fontSize: 12 } },
+        series: [{ type: "bar", barWidth: "58%", itemStyle: { borderRadius: extremo(true) }, data: d.valores.map(function (v, i) { return { value: v, itemStyle: { color: d.resaltar.indexOf(i) >= 0 ? modo.resalte : g.oscuro } }; }),
+          label: { show: true, position: "right", color: modo.texto, fontFamily: mono(), fontSize: 11, formatter: function (p) { return num(p.value); } } }]
+      };
+    }
+  });
+
+  agregar({
+    id: "barras-horizontales-apiladas", nombre: "Barras horizontales apiladas", grupo: "base", frecuencia: 14, tipo: "echarts",
+    cuando: "La composición de cada categoría (por ejemplo, de qué fuente viene). Una parte resaltada, al inicio.",
+    ejemplo: { categorias: ["Agentes", "RAG", "MCP", "Razonamiento"], series: { arXiv: [420, 310, 40, 130], "Hacker News": [510, 330, 150, 90], GitHub: [354, 262, 121, 48] }, resaltar: "GitHub" },
+    opcion: function (modo, d) {
+      d = d || this.ejemplo; var g = grises(modo); var grisesLista = [g.oscuro, g.claro]; var tono = 0; var nombres = Object.keys(d.series);
+      var todas = nombres.map(function (n) { return d.series[n]; });
+      return {
+        grid: { top: 22, right: 12, bottom: 6, left: 8, containLabel: true },
+        xAxis: { type: "value", show: false, splitLine: { show: false } },
+        yAxis: { type: "category", inverse: true, data: d.categorias, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: modo.texto } },
+        series: nombres.map(function (nombre, indice) {
+          var activo = nombre === d.resaltar; var color = activo ? modo.resalte : grisesLista[tono++ % 2];
+          return { type: "bar", name: nombre, stack: "t", barWidth: "52%", data: apilado(todas, indice, true), itemStyle: { color: color, borderColor: modo.fondo, borderWidth: 1 },
+            label: { show: true, position: "top", distance: 4, color: activo ? color : modo.textoSecundario, fontWeight: 700, fontSize: 11, formatter: function (p) { return p.dataIndex === 0 ? nombre : ""; } } };
+        })
+      };
+    }
+  });
+
+  agregar({
+    id: "area-cuadrada", nombre: "Área cuadrada", grupo: "base", frecuencia: 2, tipo: "html",
+    cuando: "Comparar magnitudes muy distintas, donde las barras no darían abasto. El área manda, no el lado.",
+    ejemplo: { items: [["Agentes", 1284], ["RAG", 902], ["MCP", 311]], resaltar: "MCP" },
+    html: function (d) {
+      d = d || this.ejemplo; var maximo = Math.max.apply(null, d.items.map(function (i) { return i[1]; })); var lado = 150;
+      var celdas = d.items.map(function (item) {
+        var l = Math.max(18, Math.round(lado * Math.sqrt(item[1] / maximo))); var activo = item[0] === d.resaltar;
+        return '<div style="display:flex;flex-direction:column;align-items:flex-start;gap:.35rem"><div style="width:' + l + 'px;height:' + l + 'px;background:' + (activo ? "var(--marca-azul-500)" : "var(--marca-neutro-400)") + ';border-radius:3px"></div>' +
+          '<div style="font-size:.78rem;color:var(--marca-texto-secundario)"><b style="color:var(--marca-texto-principal)">' + item[0] + '</b> <span style="font-family:var(--marca-tipografia-familia-mono)">' + num(item[1]) + "</span></div></div>";
+      }).join("");
+      return '<div style="display:flex;gap:1.1rem;align-items:flex-end;flex-wrap:wrap;padding:.4rem 0">' + celdas + "</div>";
+    }
+  });
+
+  /* ---------- Complementarios (de la guía de gráficos del libro) ---------- */
+
+  agregar({
+    id: "sankey", nombre: "Diagrama de Sankey", grupo: "complementario", tipo: "echarts",
+    cuando: "Cómo se reparte un flujo entre etapas: de qué fuente viene cada entidad y a qué estado llega.",
+    ejemplo: { enlaces: [["arXiv", "Agentes", 420], ["arXiv", "RAG", 310], ["arXiv", "MCP", 40], ["Hacker News", "Agentes", 510], ["Hacker News", "RAG", 330], ["Hacker News", "MCP", 150], ["GitHub", "Agentes", 354], ["GitHub", "RAG", 262], ["GitHub", "MCP", 121], ["Agentes", "en alza", 1284], ["RAG", "estable", 902], ["MCP", "emergente", 311]], resaltar: "MCP" },
+    opcion: function (modo, d) {
+      d = d || this.ejemplo; var g = grises(modo); var nombres = {}; var destino = d.resaltar;
+      d.enlaces.forEach(function (e) { nombres[e[0]] = 1; nombres[e[1]] = 1; });
+      var estados = { "en alza": 1, estable: 1, emergente: 1 };
+      var enRuta = {}; enRuta[destino] = 1; d.enlaces.forEach(function (e) { if (e[1] === destino) enRuta[e[0]] = 1; if (e[0] === destino) enRuta[e[1]] = 1; });
+      return {
+        series: [{ type: "sankey", left: 8, right: 70, top: 8, bottom: 8, nodeWidth: 12, nodeGap: 12, draggable: false, emphasis: { focus: "adjacency" },
+          data: Object.keys(nombres).map(function (n) { return { name: n, itemStyle: { color: enRuta[n] ? modo.resalte : g.oscuro, borderWidth: 0 } }; }),
+          links: d.enlaces.map(function (e) { var activo = e[0] === destino || e[1] === destino; return { source: e[0], target: e[1], value: e[2], lineStyle: { color: activo ? modo.resalte : g.oscuro, opacity: activo ? 0.55 : 0.22 } }; }),
+          label: { color: modo.texto, fontSize: 11 }, lineStyle: { curveness: 0.5 } }]
+      };
+    }
+  });
+
+  agregar({
+    id: "treemap", nombre: "Treemap", grupo: "complementario", tipo: "echarts",
+    cuando: "Muchas partes de un todo, donde importa el peso relativo y no el valor exacto. Lo pequeño se agrupa en «Otros».",
+    ejemplo: { items: ENTIDADES.map(function (n, i) { return [n, MENCIONES[i]]; }), resaltar: [0, 1], minimoPorcentaje: 9 },
+    opcion: function (modo, d) {
+      d = d || this.ejemplo; var g = grises(modo); var total = d.items.reduce(function (suma, item) { return suma + item[1]; }, 0);
+      var grandes = []; var pequenos = [];
+      d.items.forEach(function (item, i) { (item[1] / total * 100 >= d.minimoPorcentaje ? grandes : pequenos).push({ item: item, indice: i }); });
+      var nodos = grandes.map(function (entrada) {
+        var activo = d.resaltar.indexOf(entrada.indice) >= 0; var relleno = activo ? modo.resalte : g.claro;
+        return { name: entrada.item[0], value: entrada.item[1], itemStyle: { color: relleno }, label: { color: textoSobre(relleno) } };
+      });
+      if (pequenos.length) {
+        var suma = pequenos.reduce(function (acumulado, entrada) { return acumulado + entrada.item[1]; }, 0);
+        nodos.push({ name: "Otros (" + pequenos.length + ")", value: suma, itemStyle: { color: g.muyClaro }, label: { color: textoSobre(g.muyClaro) } });
+      }
+      return {
+        series: [{ type: "treemap", roam: false, nodeClick: false, breadcrumb: { show: false }, left: 0, right: 0, top: 0, bottom: 0, width: "100%", height: "100%",
+          itemStyle: { borderColor: modo.fondo, borderWidth: 2, gapWidth: 2, borderRadius: 3 },
+          label: { fontSize: 12, formatter: "{b}\n{c}", fontFamily: mono(), overflow: "break" }, data: nodos }]
+      };
+    }
+  });
+
+  agregar({
+    id: "bala", nombre: "Gráfico de bala", grupo: "complementario", tipo: "echarts",
+    cuando: "Comparar un resultado contra una meta y contra rangos de referencia (malo, aceptable, bueno).",
+    ejemplo: { metricas: ["Relevancia", "Cobertura", "Sin duplicados"], actual: [72, 55, 96], meta: [60, 70, 95], rangos: [50, 30, 20] },
+    opcion: function (modo, d) {
+      d = d || this.ejemplo; var g = grises(modo); var tonos = [g.oscuro, g.claro, g.muyClaro];
+      var bandas = d.rangos.map(function (ancho, i) { return { type: "bar", stack: "r", silent: true, barWidth: "62%", data: d.metricas.map(function () { return ancho; }), itemStyle: { color: tonos[i], opacity: i === 0 ? 0.55 : 1 } }; });
+      return {
+        grid: { top: 6, right: 40, bottom: 6, left: 8, containLabel: true },
+        xAxis: { type: "value", min: 0, max: 100, show: false, splitLine: { show: false } },
+        yAxis: { type: "category", inverse: true, data: d.metricas, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: modo.texto } },
+        series: bandas.concat([
+          { type: "bar", barGap: "-100%", barWidth: "24%", z: 3, data: d.actual, itemStyle: { color: modo.resalte }, label: { show: true, position: "right", distance: 10, color: modo.texto, fontFamily: mono(), fontSize: 11, formatter: function (p) { return p.value + " %"; } } },
+          { type: "scatter", z: 4, symbol: "rect", symbolSize: [3, 26], data: d.meta.map(function (m, i) { return [m, i]; }), itemStyle: { color: modo.texto }, silent: true }
+        ])
+      };
+    }
+  });
+
+  agregar({
+    id: "puntos", nombre: "Gráfico de puntos", grupo: "complementario", tipo: "echarts",
+    cuando: "Comparar dos momentos o grupos por categoría con más precisión y menos tinta que las barras.",
+    ejemplo: { categorias: ["Agentes", "RAG", "MCP", "Razonamiento", "Multimodal"], antes: [980, 880, 40, 180, 160], despues: [1284, 902, 311, 268, 254], etiquetaAntes: "S41", etiquetaDespues: "S46", resaltar: 2 },
+    opcion: function (modo, d) {
+      d = d || this.ejemplo; var g = grises(modo);
+      return {
+        grid: { top: 22, right: 20, bottom: 6, left: 8, containLabel: true },
+        xAxis: { type: "value", show: false, min: 0, splitLine: { show: false } },
+        yAxis: { type: "category", inverse: true, data: d.categorias, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: modo.texto } },
+        series: [
+          { type: "bar", stack: "v", silent: true, barWidth: 3, data: d.antes.map(function (a, i) { return Math.min(a, d.despues[i]); }), itemStyle: { color: "transparent" } },
+          { type: "bar", stack: "v", silent: true, barWidth: 3, data: d.antes.map(function (a, i) { return Math.abs(d.despues[i] - a); }), itemStyle: { color: g.claro } },
+          { type: "scatter", name: d.etiquetaAntes, data: d.antes.map(function (a, i) { return [a, i]; }), symbolSize: 11, itemStyle: { color: g.oscuro },
+            label: { show: true, position: "top", color: modo.textoSecundario, fontSize: 10, formatter: function (p) { return p.dataIndex === 0 ? d.etiquetaAntes : ""; } } },
+          { type: "scatter", name: d.etiquetaDespues, data: d.despues.map(function (a, i) { return { value: [a, i], itemStyle: { color: i === d.resaltar ? modo.resalte : g.oscuro } }; }), symbolSize: 13,
+            label: { show: true, position: "top", color: modo.resalte, fontWeight: 700, fontSize: 10, formatter: function (p) { return p.dataIndex === 0 ? d.etiquetaDespues : ""; } } }
+        ]
+      };
+    }
+  });
+
+  agregar({
+    id: "unidades", nombre: "Gráfico de unidades", grupo: "complementario", tipo: "html",
+    cuando: "Una proporción que la audiencia debe sentir: «66 de cada 100». Cada cuadro es una unidad.",
+    ejemplo: { total: 100, destacadas: 66, frase: "66 de cada 100 menciones hablan de agentes o de RAG" },
+    html: function (d) {
+      d = d || this.ejemplo; var celdas = "";
+      for (var i = 0; i < d.total; i++) { celdas += '<i style="display:block;aspect-ratio:1;border-radius:2px;background:' + (i < d.destacadas ? "var(--marca-azul-500)" : "var(--marca-neutro-300)") + '"></i>'; }
+      return '<div style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:' + (d.ancho || 15) + 'rem">' + celdas + '</div><div style="margin-top:.7rem;font-size:.9rem;font-weight:600;max-width:20rem">' + d.frase + "</div>";
+    }
+  });
+
+  agregar({
+    id: "radar", nombre: "Radar", grupo: "complementario", tipo: "echarts", asterisco: true,
+    nota: "* El libro desaconseja el radar (cuesta comparar áreas y ángulos). Está aquí por preferencia de Juan: úsalo con pocas series, pocos ejes y los ejes ordenados.",
+    cuando: "El perfil de una o dos cosas a lo largo de varias dimensiones comparables. Máximo dos series y cinco o seis ejes.",
+    ejemplo: { indicadores: ["Menciones", "Crecimiento", "Fuentes", "Código", "Papers"], series: { Agentes: [90, 45, 80, 70, 85], MCP: [30, 95, 55, 85, 40] }, resaltar: "MCP" },
+    opcion: function (modo, d) {
+      d = d || this.ejemplo; var g = grises(modo);
+      return {
+        legend: { top: 0, icon: "roundRect", itemWidth: 14, itemHeight: 5, textStyle: { color: modo.textoSecundario, fontSize: 11 } },
+        radar: { radius: "62%", center: ["50%", "56%"], shape: "polygon", indicator: d.indicadores.map(function (nombre) { return { name: nombre, max: 100 }; }),
+          axisName: { color: modo.texto, fontSize: 12 }, splitNumber: 4, splitLine: { lineStyle: { color: modo.cuadricula } }, splitArea: { show: false }, axisLine: { lineStyle: { color: modo.cuadricula } } },
+        series: [{ type: "radar", symbol: "circle", symbolSize: 6,
+          data: Object.keys(d.series).map(function (nombre) {
+            var activo = nombre === d.resaltar; var color = activo ? modo.resalte : g.oscuro;
+            return { name: nombre, value: d.series[nombre], z: activo ? 3 : 2, itemStyle: { color: color }, lineStyle: { color: color, width: activo ? 3.5 : 2.5 }, areaStyle: { color: color, opacity: activo ? 0.2 : 0.08 } };
+          }) }]
+      };
+    }
+  });
+
+  agregar({
+    id: "embudo", nombre: "Embudo", grupo: "complementario", tipo: "echarts",
+    cuando: "Cómo se va filtrando algo etapa por etapa: cuánto entra, cuánto queda y qué parte pasa a la siguiente.",
+    ejemplo: { etapas: [["Elementos recogidos", 3336], ["Sin duplicados", 2410], ["Clasificados", 1500], ["Relevantes", 240], ["En el resumen", 60]] },
+    opcion: function (modo, d) {
+      d = d || this.ejemplo; var g = grises(modo); var ultimo = d.etapas.length - 1;
+      var datos = d.etapas.map(function (etapa, i) {
+        var anterior = i === 0 ? null : d.etapas[i - 1][1]; var relleno = i === ultimo ? modo.resalte : mezclar(g.muyClaro, g.oscuro, i / Math.max(ultimo - 1, 1));
+        var detalle = anterior ? "  (" + Math.round(etapa[1] / anterior * 100) + " % del paso anterior)" : "";
+        return { name: etapa[0], value: etapa[1], itemStyle: { color: relleno }, label: { formatter: etapa[0] + "\n" + num(etapa[1]) + detalle, color: i === ultimo ? modo.resalte : modo.texto, fontWeight: i === ultimo ? 700 : 500 } };
+      });
+      return {
+        series: [{ type: "funnel", sort: "none", funnelAlign: "left", left: 4, top: 6, bottom: 6, width: "46%", gap: 4, minSize: "6%", maxSize: "100%",
+          itemStyle: { borderWidth: 0 }, label: { show: true, position: "right", fontSize: 11, fontFamily: mono(), lineHeight: 15 }, labelLine: { show: true, length: 14, lineStyle: { color: modo.bordeFuerte } }, data: datos }]
+      };
+    }
+  });
+
+  global.RecetasMarca = {
+    todas: RECETAS,
+    base: RECETAS.filter(function (r) { return r.grupo === "base"; }),
+    complementarias: RECETAS.filter(function (r) { return r.grupo === "complementario"; }),
+    porId: function (id) { return RECETAS.filter(function (r) { return r.id === id; })[0]; }
+  };
+})(window);
+</script>
+<script>
+/* Motor de láminas HTML de la marca (RFC-011, H3).
+   Navegación por teclado, escala del escenario, pasos de revelado, marcador de avance,
+   numeración (cuerpo 1..n y apéndice A-1..), gráficos por lámina con las recetas del set,
+   vista general e impresión a PDF (una lámina por página).
+
+   Teclas: → ↓ espacio avanzan (primero los pasos de la lámina), ← ↑ retroceden,
+   Inicio y Fin saltan, O abre la vista general, F la pantalla completa.
+   Con #imprimir (o al imprimir) se muestra todo sin animar. Con ?estatico se ven todos los pasos
+   y no hay transiciones (útil para capturas). */
+(function (global) {
+  "use strict";
+
+  var laminas = Array.prototype.slice.call(document.querySelectorAll(".lamina"));
+  var escenario = document.querySelector(".escenario");
+  var reducir = global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var imprimiendo = global.location.hash === "#imprimir" || global.matchMedia("print").matches;
+  var hayGraficos = typeof global.echarts !== "undefined" && typeof global.MarcaGraficos !== "undefined" && typeof global.RecetasMarca !== "undefined";
+  var parametros = new global.URLSearchParams(global.location.search);
+  var estatico = parametros.has("estatico");
+  var ESCALA_GRAFICO = 1.8;
+  var CLAVES_ESCALABLES = ["fontSize", "symbolSize", "itemWidth", "itemHeight", "nameGap", "distance", "lineHeight", "length", "barWidth", "top", "right", "bottom", "left"];
+  var actual = 0;
+  var pasoActual = 0;
+  var instancias = [];
+  var dibujadas = new Set();
+
+  if (hayGraficos) { global.MarcaGraficos.registrar(global.echarts); }
+
+  /* Los gráficos de las recetas están pensados para ~600 px; en una lámina de 1920 px todo se agranda. */
+  function agrandar(valor, factor, clave, padre) {
+    if (Array.isArray(valor)) { return valor.map(function (v) { return agrandar(v, factor, clave, padre); }); }
+    if (valor && typeof valor === "object") {
+      var copia = {};
+      Object.keys(valor).forEach(function (k) { copia[k] = agrandar(valor[k], factor, k, clave); });
+      return copia;
+    }
+    var escalable = CLAVES_ESCALABLES.indexOf(clave) >= 0 || (clave === "width" && padre === "lineStyle");
+    var claveDeMargen = ["top", "right", "bottom", "left"].indexOf(clave) >= 0;
+    if (typeof valor === "number" && escalable && (!claveDeMargen || padre === "grid")) { return valor * factor; }
+    return valor;
+  }
+
+  function escalar() {
+    escenario.style.setProperty("--escala", Math.min(global.innerWidth / 1920, global.innerHeight / 1080));
+  }
+
+  function tituloDe(lamina) {
+    var titulo = lamina.querySelector("h1, h2, blockquote");
+    return titulo ? titulo.textContent.replace(/\s+/g, " ").trim() : "(sin título)";
+  }
+
+  function numerar() {
+    var apendices = 0;
+    laminas.forEach(function (lamina, indice) {
+      var pagina = lamina.querySelector(".pagina");
+      if (!pagina) { return; }
+      if (lamina.dataset.tipo === "apendice") { apendices += 1; pagina.textContent = "A-" + apendices; }
+      else { pagina.textContent = String(indice + 1); }
+    });
+  }
+
+  function marcadores() {
+    var secciones = [];
+    laminas.forEach(function (lamina) { var s = lamina.dataset.seccion; if (s && secciones.indexOf(s) < 0) { secciones.push(s); } });
+    if (secciones.length < 2) { return; }
+    laminas.forEach(function (lamina) {
+      var propia = lamina.dataset.seccion;
+      if (!propia || lamina.classList.contains("portada") || lamina.classList.contains("cierre")) { return; }
+      var caja = document.createElement("div");
+      caja.className = "marcador";
+      caja.innerHTML = secciones.map(function (s) { return '<span class="' + (s === propia ? "aqui" : "") + '">' + s + "</span>"; }).join("");
+      lamina.appendChild(caja);
+    });
+  }
+
+  function pasosDe(lamina) {
+    var maximo = 0;
+    lamina.querySelectorAll("[data-paso]").forEach(function (nodo) { maximo = Math.max(maximo, Number(nodo.dataset.paso)); });
+    return maximo;
+  }
+
+  function mostrarPasos(lamina, paso) {
+    lamina.querySelectorAll("[data-paso]").forEach(function (nodo) { nodo.classList.toggle("visto", Number(nodo.dataset.paso) <= paso); });
+  }
+
+  function dibujarGraficos(lamina, sinAnimar) {
+    if (!hayGraficos) { return; }
+    var oscura = lamina.classList.contains("oscuro");
+    var modo = global.MarcaGraficos.tema.modos[oscura ? "oscuro" : "claro"];
+    lamina.querySelectorAll("[data-receta]").forEach(function (nodo) {
+      if (dibujadas.has(nodo)) { return; }
+      var receta = global.RecetasMarca.porId(nodo.dataset.receta);
+      if (!receta) { return; }
+      var datos = nodo.dataset.datos ? JSON.parse(nodo.dataset.datos) : undefined;
+      dibujadas.add(nodo);
+      if (receta.tipo === "html") { nodo.innerHTML = receta.html(datos); return; }
+      var grafico = global.echarts.init(nodo, global.MarcaGraficos.nombreTema(oscura), { renderer: "svg" });
+      var base = agrandar(receta.opcion(modo, datos), ESCALA_GRAFICO, "", "");
+      base.textStyle = Object.assign({ fontSize: 13 * ESCALA_GRAFICO }, base.textStyle);
+      var opciones = global.MarcaGraficos.opciones(base);
+      if (sinAnimar || reducir || imprimiendo) { opciones.animation = false; }
+      grafico.setOption(opciones);
+      instancias.push(grafico);
+    });
+  }
+
+  function contarCifras(lamina) {
+    lamina.querySelectorAll(".numero-grande[data-hasta]").forEach(function (nodo) {
+      var hasta = Number(nodo.dataset.hasta);
+      var prefijo = nodo.dataset.prefijo || "";
+      var sufijo = nodo.dataset.sufijo || "";
+      if (reducir || imprimiendo || estatico) { nodo.textContent = prefijo + hasta + sufijo; return; }
+      var inicio = global.performance.now();
+      var duracion = global.MarcaGraficos ? global.MarcaGraficos.tema.animacion.entrada : 900;
+      var paso = function (ahora) {
+        var avance = Math.min(Math.max((ahora - inicio) / duracion, 0), 1);
+        nodo.textContent = prefijo + Math.round(hasta * (1 - Math.pow(1 - avance, 4))) + sufijo;
+        if (avance < 1) { global.requestAnimationFrame(paso); }
+      };
+      global.requestAnimationFrame(paso);
+    });
+  }
+
+  function ir(indice, paso) {
+    indice = Math.max(0, Math.min(laminas.length - 1, indice));
+    laminas.forEach(function (lamina, i) { lamina.classList.toggle("activa", i === indice); });
+    actual = indice;
+    pasoActual = estatico ? 99 : (paso === undefined ? 0 : paso);
+    mostrarPasos(laminas[actual], pasoActual);
+    dibujarGraficos(laminas[actual]);
+    contarCifras(laminas[actual]);
+    if (global.location.hash !== "#" + (actual + 1) && !imprimiendo) { global.history.replaceState(null, "", "#" + (actual + 1)); }
+    var lista = document.querySelectorAll(".indice li");
+    lista.forEach(function (item, i) { item.classList.toggle("aqui", i === actual); });
+  }
+
+  function siguiente() {
+    if (pasoActual < pasosDe(laminas[actual])) { pasoActual += 1; mostrarPasos(laminas[actual], pasoActual); return; }
+    if (actual < laminas.length - 1) { ir(actual + 1, 0); }
+  }
+
+  function anterior() {
+    if (pasoActual > 0) { pasoActual -= 1; mostrarPasos(laminas[actual], pasoActual); return; }
+    if (actual > 0) { ir(actual - 1, pasosDe(laminas[actual - 1])); }
+  }
+
+  function construirIndice() {
+    var contenedor = document.createElement("div");
+    contenedor.className = "indice";
+    contenedor.innerHTML = "<h2>Vista general</h2><ol>" + laminas.map(function (lamina, i) {
+      return '<li data-i="' + i + '"><span class="n">' + (i + 1) + '</span><span>' + tituloDe(lamina) + '</span><span class="t">' + (lamina.dataset.tipo || "") + "</span></li>";
+    }).join("") + "</ol>";
+    contenedor.addEventListener("click", function (evento) {
+      var item = evento.target.closest("li");
+      if (item) { ir(Number(item.dataset.i)); contenedor.classList.remove("abierto"); }
+    });
+    document.body.appendChild(contenedor);
+    return contenedor;
+  }
+
+  function construirControles(indice) {
+    var cajas = document.createElement("div");
+    cajas.className = "controles";
+    cajas.innerHTML = '<button type="button" data-a="ant">‹</button><button type="button" data-a="sig">›</button><button type="button" data-a="ind">Vista general</button><button type="button" data-a="pant">Pantalla completa</button>';
+    cajas.addEventListener("click", function (evento) {
+      var accion = evento.target.dataset.a;
+      if (accion === "ant") { anterior(); } else if (accion === "sig") { siguiente(); }
+      else if (accion === "ind") { indice.classList.toggle("abierto"); }
+      else if (accion === "pant") { alternarPantallaCompleta(); }
+    });
+    document.body.appendChild(cajas);
+  }
+
+  function alternarPantallaCompleta() {
+    if (document.fullscreenElement) { document.exitFullscreen(); } else { document.documentElement.requestFullscreen(); }
+  }
+
+  function prepararImpresion() {
+    laminas.forEach(function (lamina) { mostrarPasos(lamina, 99); dibujarGraficos(lamina, true); });
+  }
+
+  if (estatico) { document.body.classList.add("estatico"); }
+  numerar();
+  marcadores();
+  var indice = construirIndice();
+  construirControles(indice);
+  escalar();
+  global.addEventListener("resize", function () { escalar(); instancias.forEach(function (g) { g.resize(); }); });
+  global.addEventListener("beforeprint", prepararImpresion);
+  global.addEventListener("hashchange", function () { var n = parseInt(global.location.hash.slice(1), 10); if (n && n - 1 !== actual) { ir(n - 1); } });
+  global.addEventListener("keydown", function (evento) {
+    if (evento.metaKey || evento.ctrlKey || evento.altKey) { return; }
+    var tecla = evento.key;
+    if (tecla === "ArrowRight" || tecla === "ArrowDown" || tecla === " " || tecla === "PageDown") { evento.preventDefault(); siguiente(); }
+    else if (tecla === "ArrowLeft" || tecla === "ArrowUp" || tecla === "PageUp") { evento.preventDefault(); anterior(); }
+    else if (tecla === "Home") { ir(0); }
+    else if (tecla === "End") { ir(laminas.length - 1); }
+    else if (tecla === "o" || tecla === "O" || tecla === "Escape") { indice.classList.toggle("abierto", tecla !== "Escape" && !indice.classList.contains("abierto")); }
+    else if (tecla === "f" || tecla === "F") { alternarPantallaCompleta(); }
+  });
+
+  if (imprimiendo) { prepararImpresion(); document.body.classList.add("imprimiendo"); }
+  var inicial = parseInt(global.location.hash.slice(1), 10);
+  ir(inicial ? inicial - 1 : 0);
+
+  global.DeckMarca = { ir: ir, siguiente: siguiente, anterior: anterior, total: laminas.length, estado: function () { return { lamina: actual + 1, paso: pasoActual }; } };
+})(window);
+</script>
+</body>
+</html>

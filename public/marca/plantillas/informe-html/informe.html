@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantilla de informe — Marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../dist/marca.css">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  /* Todo valor sale de marca.css. Para cambiar el contenido, edita el HTML y el bloque #datos. */
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--marca-fondo-pagina); color:var(--marca-texto-principal); font-family:var(--marca-tipografia-familia-cuerpo);
+         font-size:var(--marca-tipografia-tamano-base); line-height:var(--marca-tipografia-altura-linea-relajada); }
+  :focus-visible { outline:var(--marca-forma-borde-medio) solid var(--marca-foco-anillo); outline-offset:3px; }
+  .mono { font-family:var(--marca-tipografia-familia-mono); }
+  .informe { max-width:56rem; margin:0 auto; padding:0 var(--marca-espaciado-5) var(--marca-espaciado-16); }
+  .fondo { background-image:var(--marca-fondo-aurora); border-bottom:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); }
+  h1,h2 { font-family:var(--marca-tipografia-familia-titulares); font-weight:var(--marca-tipografia-peso-extranegrita);
+          letter-spacing:var(--marca-tipografia-espaciado-letras-titular); line-height:var(--marca-tipografia-altura-linea-titulo); }
+  .kick { font-family:var(--marca-tipografia-familia-mono); font-size:var(--marca-tipografia-tamano-xs); letter-spacing:var(--marca-tipografia-espaciado-letras-etiqueta);
+          text-transform:uppercase; color:var(--marca-marca-texto); }
+  .portada { padding:var(--marca-espaciado-16) 0 var(--marca-espaciado-10); }
+  .portada h1 { font-size:clamp(var(--marca-tipografia-tamano-2xl), 5.5vw, var(--marca-tipografia-tamano-4xl)); margin:var(--marca-espaciado-3) 0 var(--marca-espaciado-5); max-width:20ch; }
+  .resumen { font-size:var(--marca-tipografia-tamano-lg); color:var(--marca-texto-secundario); max-width:38rem; line-height:var(--marca-tipografia-altura-linea-normal); }
+  .meta { margin-top:var(--marca-espaciado-5); font-family:var(--marca-tipografia-familia-mono); font-size:var(--marca-tipografia-tamano-xs); color:var(--marca-texto-tenue); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr)); gap:var(--marca-espaciado-6); padding:var(--marca-espaciado-10) 0; border-bottom:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); }
+  .kpi .n { font-family:var(--marca-tipografia-familia-titulares); font-weight:var(--marca-tipografia-peso-extranegrita); font-size:var(--marca-tipografia-tamano-4xl);
+            letter-spacing:var(--marca-tipografia-espaciado-letras-titular); line-height:1; color:var(--marca-marca-texto); }
+  .kpi .e { margin-top:var(--marca-espaciado-2); color:var(--marca-texto-secundario); font-size:var(--marca-tipografia-tamano-xs); max-width:16rem; }
+  section.h { padding:var(--marca-espaciado-12) 0 0; }
+  section.h h2 { font-size:var(--marca-tipografia-tamano-2xl); margin:var(--marca-espaciado-2) 0 var(--marca-espaciado-4); max-width:24ch; }
+  section.h p { max-width:42rem; color:var(--marca-texto-secundario); margin-bottom:var(--marca-espaciado-4); }
+  section.h p strong { color:var(--marca-texto-principal); }
+  .impl { border-left:var(--marca-forma-borde-medio) solid var(--marca-senal-relleno); padding-left:var(--marca-espaciado-4); color:var(--marca-texto-principal) !important; }
+  .impl b { font-family:var(--marca-tipografia-familia-mono); font-size:var(--marca-tipografia-tamano-xs); letter-spacing:var(--marca-tipografia-espaciado-letras-etiqueta); text-transform:uppercase; color:var(--marca-marca-texto); display:block; margin-bottom:var(--marca-espaciado-1); }
+  figure.fig { margin:var(--marca-espaciado-6) 0; }
+  .lienzo { width:100%; height:20rem; }
+  figcaption { color:var(--marca-texto-tenue); font-size:var(--marca-tipografia-tamano-xs); margin-top:var(--marca-espaciado-2); }
+  details.tabla { margin-top:var(--marca-espaciado-2); font-size:var(--marca-tipografia-tamano-xs); }
+  details.tabla summary { cursor:pointer; color:var(--marca-marca-texto); font-weight:var(--marca-tipografia-peso-seminegrita); }
+  details.tabla table { border-collapse:collapse; margin-top:var(--marca-espaciado-2); width:100%; max-width:32rem; }
+  details.tabla th, details.tabla td { text-align:left; padding:var(--marca-espaciado-1) var(--marca-espaciado-2); border-bottom:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); }
+  details.tabla td:not(:first-child), details.tabla th:not(:first-child) { text-align:right; font-family:var(--marca-tipografia-familia-mono); }
+  table.vistazo { border-collapse:collapse; width:100%; max-width:42rem; margin:var(--marca-espaciado-4) 0; font-size:var(--marca-tipografia-tamano-sm); }
+  table.vistazo th { text-align:left; font-family:var(--marca-tipografia-familia-mono); font-size:var(--marca-tipografia-tamano-xs); letter-spacing:var(--marca-tipografia-espaciado-letras-etiqueta); text-transform:uppercase; color:var(--marca-texto-tenue); font-weight:var(--marca-tipografia-peso-normal); padding:var(--marca-espaciado-2) var(--marca-espaciado-3); border-bottom:var(--marca-forma-borde-medio) solid var(--marca-borde-fuerte); }
+  table.vistazo td { padding:var(--marca-espaciado-3); border-bottom:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); color:var(--marca-texto-secundario); }
+  table.vistazo td:not(:first-child), table.vistazo th:not(:first-child) { text-align:right; font-family:var(--marca-tipografia-familia-mono); }
+  table.vistazo tr.clave td { background:var(--marca-marca-suave); color:var(--marca-marca-sobre-suave); font-weight:var(--marca-tipografia-peso-seminegrita); }
+  ol.recomendaciones { max-width:42rem; padding:0; list-style:none; counter-reset:rec; }
+  ol.recomendaciones li { counter-increment:rec; display:grid; grid-template-columns:3rem 1fr; gap:var(--marca-espaciado-3); padding:var(--marca-espaciado-4) 0; border-bottom:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); color:var(--marca-texto-secundario); }
+  ol.recomendaciones li::before { content:counter(rec); font-family:var(--marca-tipografia-familia-titulares); font-weight:var(--marca-tipografia-peso-extranegrita); font-size:var(--marca-tipografia-tamano-3xl); line-height:1; color:var(--marca-marca-texto); }
+  ol.recomendaciones b { color:var(--marca-texto-principal); }
+  ul.nosabemos { max-width:42rem; padding-left:var(--marca-espaciado-5); color:var(--marca-texto-secundario); }
+  ul.nosabemos li { margin-bottom:var(--marca-espaciado-2); }
+  ol.fuentes { max-width:42rem; padding-left:var(--marca-espaciado-5); color:var(--marca-texto-secundario); font-size:var(--marca-tipografia-tamano-xs); }
+  ol.fuentes a { color:var(--marca-marca-texto); }
+  code.inl { font-family:var(--marca-tipografia-familia-mono); font-size:.86em; background:var(--marca-marca-suave); color:var(--marca-marca-sobre-suave); padding:1px 6px; border-radius:var(--marca-forma-radio-sm); }
+  .console { background:var(--marca-consola-fondo); border:var(--marca-forma-borde-fino) solid var(--marca-consola-borde); border-radius:var(--marca-forma-radio-md); overflow:hidden; font-family:var(--marca-tipografia-familia-mono); max-width:42rem; font-variant-ligatures:none; }
+  .console .cb { display:flex; justify-content:space-between; padding:6px var(--marca-espaciado-3); background:var(--marca-consola-barra); border-bottom:var(--marca-forma-borde-fino) solid var(--marca-consola-borde-barra); font-size:var(--marca-tipografia-tamano-2xs); letter-spacing:.06em; color:var(--marca-consola-texto-tenue); }
+  .console pre { padding:var(--marca-espaciado-3) var(--marca-espaciado-4); font:inherit; font-size:var(--marca-tipografia-tamano-xs); line-height:1.75; color:var(--marca-consola-texto-atenuado); overflow-x:auto; }
+  .console .p { color:var(--marca-consola-prompt); } .console .cmd { color:var(--marca-consola-texto); } .console .o { color:var(--marca-consola-texto-tenue); }
+  .console .ok { color:var(--marca-consola-ok); } .console .k { color:var(--marca-consola-clave); } .console .n { color:var(--marca-consola-numero); } .console .s { color:var(--marca-consola-cadena); }
+  footer.pie { margin-top:var(--marca-espaciado-16); padding-top:var(--marca-espaciado-4); border-top:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); color:var(--marca-texto-tenue); font-size:var(--marca-tipografia-tamano-xs); display:flex; justify-content:space-between; gap:var(--marca-espaciado-4); flex-wrap:wrap; }
+  .modo { position:fixed; top:var(--marca-espaciado-3); right:var(--marca-espaciado-3); z-index:20; font:inherit; font-size:var(--marca-tipografia-tamano-xs); font-weight:var(--marca-tipografia-peso-seminegrita);
+          background:var(--marca-fondo-superficie); color:var(--marca-marca-texto); border:var(--marca-forma-borde-fino) solid var(--marca-borde-fuerte); border-radius:var(--marca-forma-radio-pildora); padding:var(--marca-espaciado-1) var(--marca-espaciado-4); cursor:pointer; }
+  @media (prefers-reduced-motion:no-preference){
+    .js .rev { opacity:0; transform:translateY(var(--marca-espaciado-4)); transition:opacity var(--marca-movimiento-duracion-lenta) var(--marca-movimiento-curva-entrada), transform var(--marca-movimiento-duracion-lenta) var(--marca-movimiento-curva-entrada); }
+    .js .rev.in { opacity:1; transform:none; }
+  }
+  @page { margin:16mm; }
+  @media print {
+    .modo { display:none; }
+    .fondo { background-image:none; }
+    .rev { opacity:1 !important; transform:none !important; }
+    .portada { padding-top:0; }
+    section.h, figure.fig { break-inside:avoid; }
+    h2 { break-after:avoid; }
+    .console { background:none; border-color:var(--marca-neutro-500); }
+    .console .cb, .console pre, .console .p, .console .cmd, .console .o, .console .ok, .console .k, .console .n, .console .s { color:var(--marca-neutro-900); background:none; }
+  }
+</style>
+</head>
+<body>
+<button class="modo" id="modo" type="button">Claro / oscuro</button>
+
+<header class="fondo"><div class="informe">
+  <div class="portada">
+    <div class="kick">Plantilla · datos de ejemplo</div>
+    <h1>Agentes y RAG concentran dos de cada tres menciones; MCP es lo que más sube</h1>
+    <p class="resumen">De 3.336 menciones ponderadas en la semana 46, 2.186 hablan de agentes o de RAG. La entidad que más crece es MCP: pasó de 40 a 311 en seis semanas.</p>
+    <p class="meta">Semana 46 · 2026-11-14 · 5 fuentes · 7 entidades</p>
+  </div>
+</div></header>
+
+<main class="informe">
+  <div class="kpis">
+    <div class="kpi rev"><div class="n" data-hasta="3336">3.336</div><div class="e">menciones ponderadas esta semana</div></div>
+    <div class="kpi rev"><div class="n" data-hasta="66" data-sufijo=" %">66 %</div><div class="e">en agentes y RAG</div></div>
+    <div class="kpi rev"><div class="n" data-hasta="39" data-prefijo="+" data-sufijo=" %">+39 %</div><div class="e">MCP frente a la semana anterior</div></div>
+  </div>
+
+  <section class="h">
+    <div class="kick">Contexto</div>
+    <h2>Qué mide este radar y por qué importa</h2>
+    <p>Cada semana se recogen las discusiones de cinco fuentes sobre inteligencia artificial y se agrupan en siete entidades: temas, técnicas o herramientas que aparecen una y otra vez. Cada mención se pondera por la fuente y por la atención que recibió, de modo que una publicación muy comentada pesa más que una aislada.</p>
+    <p>El objetivo no es predecir qué tecnología ganará, sino <strong>decidir qué vale la pena estudiar a fondo</strong> con el tiempo limitado de la semana. Por eso el informe llega siempre en tres pasos: qué se discute, qué cambia y qué conviene profundizar.</p>
+  </section>
+
+  <section class="h">
+    <div class="kick">Hallazgo 1 de 3</div>
+    <h2>Dos entidades concentran dos tercios de la conversación</h2>
+    <p>Agentes (1.284) y RAG (902) suman <strong>2.186 de 3.336 menciones</strong>. Las otras cinco entidades se reparten el resto, y ninguna pasa de 311.</p>
+    <figure class="fig">
+      <div class="lienzo" id="fig-barras" role="img" aria-label="Barras horizontales: menciones por entidad en la semana 46. Agentes 1.284, RAG 902, MCP 311, Razonamiento 268, Multimodal 254, Evaluación 190, Cuantización 127."></div>
+      <figcaption>Menciones ponderadas por entidad, semana 46 (datos de ejemplo).</figcaption>
+      <details class="tabla"><summary>Ver los datos</summary><table id="tabla-barras"></table></details>
+    </figure>
+    <p class="impl"><b>Implicación</b>Para entender la conversación basta con seguir dos entidades; el resto sirve de contexto.</p>
+  </section>
+
+  <section class="h">
+    <div class="kick">Hallazgo 2 de 3</div>
+    <h2>MCP multiplicó por ocho sus menciones en seis semanas</h2>
+    <p>De 40 a 311 menciones. Agentes crece de forma sostenida y RAG se mantiene plano, así que la subida de MCP no sale de una moda general.</p>
+    <figure class="fig">
+      <div class="lienzo" id="fig-linea" role="img" aria-label="Líneas: menciones semanales de la semana 41 a la 46. MCP sube de 40 a 311, Agentes de 980 a 1.284 y RAG se mantiene cerca de 900."></div>
+      <figcaption>Menciones ponderadas por semana, semanas 41 a 46 (datos de ejemplo).</figcaption>
+      <details class="tabla"><summary>Ver los datos</summary><table id="tabla-linea"></table></details>
+    </figure>
+    <p class="impl"><b>Implicación</b>Vale la pena una investigación a fondo sobre MCP antes de que se estabilice.</p>
+  </section>
+
+  <section class="h">
+    <div class="kick">Hallazgo 3 de 3</div>
+    <h2>Hacker News y GitHub aportan casi nueve de cada diez menciones de MCP</h2>
+    <p>De las 311 menciones de MCP, <strong>150 vienen de Hacker News y 121 de GitHub</strong>; arXiv aporta solo 40. Es una conversación de personas que construyen cosas, todavía poco presente en la literatura académica.</p>
+    <figure class="fig">
+      <div class="lienzo" id="fig-fuentes" role="img" aria-label="Barras horizontales: menciones de MCP por fuente. Hacker News 150, GitHub 121, arXiv 40."></div>
+      <figcaption>Menciones de MCP por fuente, semana 46 (datos de ejemplo).</figcaption>
+      <details class="tabla"><summary>Ver los datos</summary><table id="tabla-fuentes"></table></details>
+    </figure>
+    <p class="impl"><b>Implicación</b>La investigación sobre MCP debe empezar por repositorios y discusiones técnicas, no por artículos.</p>
+  </section>
+
+  <section class="h">
+    <div class="kick">De un vistazo</div>
+    <h2>Las cinco entidades principales crecen, MCP al doble de ritmo</h2>
+    <p>Todas suben esta semana. MCP es la única cuyo cambio supera el 30 %.</p>
+    <table class="vistazo">
+      <thead><tr><th>Entidad</th><th>Menciones</th><th>Cambio</th><th>Estado</th></tr></thead>
+      <tbody>
+        <tr><td>Agentes</td><td>1.284</td><td>+18,2 %</td><td>en alza</td></tr>
+        <tr><td>RAG</td><td>902</td><td>+2,1 %</td><td>estable</td></tr>
+        <tr class="clave"><td>MCP</td><td>311</td><td>+38,8 %</td><td>emergente</td></tr>
+        <tr><td>Razonamiento</td><td>268</td><td>+5,1 %</td><td>estable</td></tr>
+        <tr><td>Multimodal</td><td>254</td><td>+2,6 %</td><td>estable</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="h">
+    <div class="kick">Propuesta</div>
+    <h2>Qué proponemos hacer</h2>
+    <ol class="recomendaciones">
+      <li><span><b>Profundizar en MCP</b> con una investigación de dos rondas antes de que se estabilice.</span></li>
+      <li><span><b>Mantener el radar semanal</b> y aprobar cada mes los candidatos nuevos de entidades.</span></li>
+      <li><span><b>Medir la utilidad</b> del resumen con la marca de útil o no útil de cada elemento.</span></li>
+    </ol>
+  </section>
+
+  <section class="h">
+    <div class="kick">Límites</div>
+    <h2>Lo que no sabemos</h2>
+    <ul class="nosabemos">
+      <li>Mide menciones, no importancia: una entidad muy discutida puede ser poco usada.</li>
+      <li>Hay seis semanas de historia; los estados de tendencia necesitan al menos cuatro para tener línea base.</li>
+      <li>Las fuentes en inglés pesan más que las demás.</li>
+    </ul>
+  </section>
+
+  <section class="h">
+    <div class="kick">Reproducibilidad</div>
+    <h2>Cómo se obtuvo</h2>
+    <p>Todo sale de un comando, con <code class="inl">--semana 46</code> como único parámetro.</p>
+    <div class="console"><div class="cb"><span>~/atalaya · bash</span><span>listo</span></div><pre><span class="p">$</span> <span class="cmd">atalaya resumen --semana 46</span>
+<span class="o">3.336 menciones · 7 entidades · 5 fuentes</span>
+<span class="k">MCP</span>  <span class="n">+38,8 %</span>  <span class="s">emergente</span>
+<span class="ok">✓</span> <span class="o">guardado en digests/2026-W46.html</span></pre></div>
+  </section>
+
+  <section class="h">
+    <div class="kick">Fuentes</div>
+    <h2>De dónde salen los datos</h2>
+    <ol class="fuentes">
+      <li>arXiv (cs.AI, cs.CL, cs.LG): trabajos nuevos de la semana.</li>
+      <li>Hugging Face Daily Papers: trabajos que la comunidad ya filtró.</li>
+      <li>Hacker News: discusiones con más de 50 puntos.</li>
+      <li>GitHub: repositorios con mayor velocidad de estrellas.</li>
+      <li>Blogs de laboratorios y proyectos (RSS).</li>
+    </ol>
+  </section>
+
+  <footer class="pie"><span>Informe generado con la marca JuanFeDS</span><span class="mono">plantilla informe-html</span></footer>
+</main>
+
+<script type="application/json" id="datos">
+{
+  "barras": {
+    "categorias": ["Agentes", "RAG", "MCP", "Razonamiento", "Multimodal", "Evaluación", "Cuantización"],
+    "valores": [1284, 902, 311, 268, 254, 190, 127],
+    "resaltar": [0, 1]
+  },
+  "fuentes": {
+    "categorias": ["Hacker News", "GitHub", "arXiv"],
+    "valores": [150, 121, 40],
+    "resaltar": [0, 1]
+  },
+  "linea": {
+    "semanas": ["S41", "S42", "S43", "S44", "S45", "S46"],
+    "series": [
+      { "nombre": "Agentes", "valores": [980, 1040, 1105, 1170, 1230, 1284], "estilo": "marca" },
+      { "nombre": "RAG", "valores": [880, 890, 895, 900, 898, 902], "estilo": "apagado" },
+      { "nombre": "MCP", "valores": [40, 62, 95, 150, 224, 311], "estilo": "resalte" }
+    ]
+  }
+}
+</script>
+<script data-echarts src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="../../dist/marca-graficos.js"></script>
+<script>
+const datos = JSON.parse(document.getElementById('datos').textContent);
+const raiz = document.documentElement;
+const formato = new Intl.NumberFormat('es', { useGrouping: 'always' });
+const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hayGraficos = typeof echarts !== 'undefined';
+if (hayGraficos) MarcaGraficos.registrar(echarts);
+const graficos = new Map();
+let sinAnimar = false;
+
+function fijarModo(oscuro) {
+  raiz.classList.toggle('dark', oscuro);
+  raiz.setAttribute('data-theme', oscuro ? 'dark' : 'light');
+  graficos.forEach((creador, id) => dibujar(id, creador));
+}
+document.getElementById('modo').addEventListener('click', () => fijarModo(!raiz.classList.contains('dark')));
+fijarModo(location.hash === '#oscuro' || (location.hash !== '#claro' && matchMedia('(prefers-color-scheme: dark)').matches));
+
+function colorEstilo(estilo, modo) {
+  if (estilo === 'resalte') return modo.resalte;
+  if (estilo === 'apagado') return modo.apagado;
+  return MarcaGraficos.tema.paletas.categorica[0];
+}
+
+function opcionBarras(modo, clave = 'barras') {
+  const margen = MarcaGraficos.tema.margenes;
+  const { categorias, valores, resaltar } = datos[clave];
+  return {
+    grid: { top: 8, right: margen.derecha * 1.5, bottom: 8, left: 8, containLabel: true },
+    xAxis: { type: 'value', show: false, splitLine: { show: false } },
+    yAxis: { type: 'category', inverse: true, data: categorias, axisLine: { show: false }, axisLabel: { color: modo.texto, fontSize: 13 } },
+    series: [{ type: 'bar', barWidth: '58%', itemStyle: { borderRadius: [0, MarcaGraficos.tema.trazo.radioBarra, MarcaGraficos.tema.trazo.radioBarra, 0] }, data: valores.map((valor, i) => ({ value: valor, itemStyle: { color: resaltar.includes(i) ? modo.resalte : modo.apagado } })),
+      label: { show: true, position: 'right', color: modo.texto, fontFamily: MarcaGraficos.tema.tipografia.familia.mono, formatter: p => formato.format(p.value) } }],
+    tooltip: { trigger: 'item', formatter: p => `${p.name}: <b>${formato.format(p.value)}</b>` }
+  };
+}
+
+function opcionLinea(modo) {
+  const margen = MarcaGraficos.tema.margenes;
+  return {
+    grid: { top: margen.arriba / 2, right: 96, bottom: margen.abajo, left: margen.izquierda + 8 },
+    xAxis: { type: 'category', data: datos.linea.semanas, boundaryGap: false },
+    yAxis: { type: 'value', axisLine: { show: false }, axisLabel: { formatter: v => formato.format(v) } },
+    series: datos.linea.series.map(serie => {
+      const color = colorEstilo(serie.estilo, modo);
+      return { type: 'line', name: serie.nombre, data: serie.valores, color, lineStyle: { color, width: serie.estilo === 'resalte' ? 4 : 3 }, itemStyle: { color },
+        endLabel: { show: true, formatter: '{a}', color: serie.estilo === 'apagado' ? modo.textoSecundario : color, fontWeight: 700 }, emphasis: { focus: 'series' } };
+    }),
+    tooltip: { trigger: 'axis', valueFormatter: v => formato.format(v) }
+  };
+}
+
+function dibujar(id, creador) {
+  if (!hayGraficos) return;
+  const nodo = document.getElementById(id);
+  if (graficos.get(id) && graficos.get(id).instancia) graficos.get(id).instancia.dispose();
+  const oscuro = raiz.classList.contains('dark');
+  const instancia = echarts.init(nodo, MarcaGraficos.nombreTema(oscuro), { renderer: 'svg' });
+  const base = creador(MarcaGraficos.tema.modos[oscuro ? 'oscuro' : 'claro']);
+  const opciones = MarcaGraficos.opciones(base);
+  if (sinAnimar) opciones.animation = false;
+  instancia.setOption(opciones);
+  graficos.set(id, creador);
+  graficos.get(id).instancia = instancia;
+}
+const CREADORES = { 'fig-barras': opcionBarras, 'fig-linea': opcionLinea, 'fig-fuentes': modo => opcionBarras(modo, 'fuentes') };
+
+function tabla(id, encabezados, filas) {
+  document.getElementById(id).innerHTML = '<thead><tr>' + encabezados.map(h => `<th>${h}</th>`).join('') + '</tr></thead><tbody>' +
+    filas.map(fila => '<tr>' + fila.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</tbody>';
+}
+tabla('tabla-barras', ['Entidad', 'Menciones'], datos.barras.categorias.map((c, i) => [c, formato.format(datos.barras.valores[i])]));
+tabla('tabla-fuentes', ['Fuente', 'Menciones de MCP'], datos.fuentes.categorias.map((c, i) => [c, formato.format(datos.fuentes.valores[i])]));
+tabla('tabla-linea', ['Semana', ...datos.linea.series.map(s => s.nombre)], datos.linea.semanas.map((semana, i) => [semana, ...datos.linea.series.map(s => formato.format(s.valores[i]))]));
+
+// Cada bloque se revela por separado y solo cuando ya está bien dentro de la pantalla;
+// cada gráfico espera a verse casi completo para empezar su animación.
+document.querySelectorAll('section.h > *:not(figure)').forEach(nodo => nodo.classList.add('rev'));
+const vigilante = new IntersectionObserver(entradas => entradas.forEach(entrada => {
+  if (!entrada.isIntersecting) return;
+  entrada.target.classList.add('in'); vigilante.unobserve(entrada.target);
+  entrada.target.querySelectorAll('.n[data-hasta]').forEach(contar);
+}), { threshold: .15, rootMargin: '0px 0px -15% 0px' });
+document.querySelectorAll('.rev').forEach(nodo => vigilante.observe(nodo));
+const vigilanteGraficos = new IntersectionObserver(entradas => entradas.forEach(entrada => {
+  if (!entrada.isIntersecting) return;
+  vigilanteGraficos.unobserve(entrada.target); dibujar(entrada.target.id, CREADORES[entrada.target.id]);
+}), { threshold: .85, rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.lienzo').forEach(lienzo => vigilanteGraficos.observe(lienzo));
+if (!hayGraficos) document.querySelectorAll('details.tabla').forEach(detalle => { detalle.open = true; });
+
+function contar(nodo) {
+  const hasta = +nodo.dataset.hasta; const pre = nodo.dataset.prefijo || ''; const suf = nodo.dataset.sufijo || '';
+  if (reducir) { nodo.textContent = pre + formato.format(hasta) + suf; return; }
+  const duracion = MarcaGraficos.tema.animacion.entrada; const inicio = performance.now();
+  const paso = ahora => { const avance = Math.min(Math.max((ahora - inicio) / duracion, 0), 1);
+    nodo.textContent = pre + formato.format(Math.round(hasta * (1 - Math.pow(1 - avance, 4)))) + suf; if (avance < 1) requestAnimationFrame(paso); };
+  requestAnimationFrame(paso);
+}
+
+let modoPrevio = null;
+addEventListener('beforeprint', () => {
+  modoPrevio = raiz.classList.contains('dark'); sinAnimar = true;
+  document.querySelectorAll('.rev').forEach(nodo => nodo.classList.add('in'));
+  document.querySelectorAll('.lienzo').forEach(lienzo => { if (!graficos.has(lienzo.id)) dibujar(lienzo.id, CREADORES[lienzo.id]); });
+  document.querySelectorAll('details.tabla').forEach(d => { d.open = true; });
+  fijarModo(false);
+});
+addEventListener('afterprint', () => { sinAnimar = false; if (modoPrevio) fijarModo(true); });
+addEventListener('resize', () => graficos.forEach(creador => creador.instancia && creador.instancia.resize()));
+</script>
+</body>
+</html>
