@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marca — inicio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="dist/marca.css">
+<style>
+  /* Todo valor sale de dist/marca.css (variables --marca-*). No hay colores escritos a mano. */
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--marca-fondo-pagina); color:var(--marca-texto-principal);
+         font-family:var(--marca-tipografia-familia-cuerpo); font-size:var(--marca-tipografia-tamano-base);
+         line-height:var(--marca-tipografia-altura-linea-normal); }
+  .wrap { max-width:var(--marca-layout-ancho-contenido); margin:0 auto; padding:0 var(--marca-espaciado-5); }
+  h1,h2 { font-family:var(--marca-tipografia-familia-titulares); font-weight:var(--marca-tipografia-peso-extranegrita);
+          letter-spacing:var(--marca-tipografia-espaciado-letras-titular); line-height:var(--marca-tipografia-altura-linea-titulo); }
+  a { color:var(--marca-marca-texto); }
+  :focus-visible { outline:var(--marca-forma-borde-medio) solid var(--marca-foco-anillo); outline-offset:3px; }
+
+  .hero { background-image:var(--marca-fondo-aurora); border-bottom:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); }
+  .hero .wrap { padding-top:var(--marca-espaciado-12); padding-bottom:var(--marca-espaciado-10); }
+  .kick { font-family:var(--marca-tipografia-familia-mono); font-size:var(--marca-tipografia-tamano-xs);
+          letter-spacing:var(--marca-tipografia-espaciado-letras-etiqueta); text-transform:uppercase; color:var(--marca-senal-texto-grande); }
+  .hero h1 { font-size:clamp(var(--marca-tipografia-tamano-3xl), 7vw, var(--marca-tipografia-tamano-5xl)); margin:var(--marca-espaciado-3) 0; max-width:18ch; }
+  .hero p { color:var(--marca-texto-secundario); max-width:56ch; }
+
+  section.grupo { padding:var(--marca-espaciado-10) 0 0; }
+  section.grupo:last-of-type { padding-bottom:var(--marca-espaciado-12); }
+  section.grupo h2 { font-size:var(--marca-tipografia-tamano-2xl); }
+  section.grupo .sub { color:var(--marca-texto-secundario); max-width:70ch; margin:var(--marca-espaciado-1) 0 var(--marca-espaciado-4); }
+
+  ul.piezas { list-style:none; padding:0; border-top:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); }
+  ul.piezas li { border-bottom:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); }
+  ul.piezas a { display:grid; grid-template-columns:minmax(0,18rem) 1fr auto; gap:var(--marca-espaciado-4); align-items:baseline;
+                padding:var(--marca-espaciado-4) var(--marca-espaciado-2); text-decoration:none; color:inherit;
+                transition:background-color var(--marca-movimiento-duracion-rapida) var(--marca-movimiento-curva-continua); }
+  ul.piezas a:hover { background:var(--marca-fondo-superficie); }
+  ul.piezas .nombre { font-weight:var(--marca-tipografia-peso-negrita); color:var(--marca-marca-texto); }
+  ul.piezas .que { color:var(--marca-texto-secundario); }
+  ul.piezas .ruta { font-family:var(--marca-tipografia-familia-mono); font-size:var(--marca-tipografia-tamano-xs); color:var(--marca-texto-tenue); }
+  @media (max-width:720px) {
+    ul.piezas a { grid-template-columns:1fr; gap:var(--marca-espaciado-1); }
+  }
+  footer { border-top:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); padding:var(--marca-espaciado-6) 0; color:var(--marca-texto-tenue);
+           font-size:var(--marca-tipografia-tamano-xs); font-family:var(--marca-tipografia-familia-mono); }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kick">Marca v0.7.0 · JuanFeDS</p>
+    <h1>Todo el sistema de diseño, en un solo lugar</h1>
+    <p>Muestra, gráficos, plantillas, piezas de ejemplo y lo que se ha construido con la marca. Todo está hecho con los tokens de la marca y cambia solo entre claro y oscuro.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="grupo">
+    <h2>Fundamentos</h2>
+    <p class="sub">Qué es la marca y cómo se ve: color, tipografía, espacio y componentes sobre los tokens.</p>
+    <ul class="piezas">
+      <li><a href="muestra/index.html"><span class="nombre">Muestra del sistema</span><span class="que">Colores, tipografía, espaciado, botones, píldoras y momentos de marca, en claro y oscuro (<code>#claro</code> / <code>#oscuro</code> fijan el modo).</span><span class="ruta">muestra/index.html</span></a></li>
+    </ul>
+  </section>
+
+  <section class="grupo">
+    <h2>Gráficos</h2>
+    <p class="sub">El set de 19 gráficos y la paleta de datos.</p>
+    <ul class="piezas">
+      <li><a href="muestra/set-graficos.html"><span class="nombre">Set de 19 gráficos</span><span class="que">Las recetas oficiales: 12 de <em>Storytelling with Data</em> y 7 complementarias, con datos de ejemplo.</span><span class="ruta">muestra/set-graficos.html</span></a></li>
+      </ul>
+  </section>
+
+  <section class="grupo">
+    <h2>Plantillas</h2>
+    <p class="sub">Los puntos de partida para crear piezas nuevas.</p>
+    <ul class="piezas">
+      <li><a href="plantillas/informe-html/informe.html"><span class="nombre">Informe HTML</span><span class="que">Informe con gráficos, modo claro y oscuro e impresión.</span><span class="ruta">plantillas/informe-html/informe.html</span></a></li>
+      <li><a href="plantillas/diapositivas/presentacion.html"><span class="nombre">Presentación en láminas</span><span class="que">11 tipos de lámina, navegación por teclado, pasos de revelado y exportación a PDF.</span><span class="ruta">plantillas/diapositivas/presentacion.html</span></a></li>
+    </ul>
+  </section>
+
+  <section class="grupo">
+    <h2>Ejemplos empaquetados</h2>
+    <p class="sub">Las plantillas con la marca incrustada: se abren solas, sin depender de <code>dist/</code>.</p>
+    <ul class="piezas">
+      <li><a href="muestra/informe-ejemplo.html"><span class="nombre">Informe de ejemplo</span><span class="que">Contexto, tres hallazgos, tabla de un vistazo y propuesta numerada.</span><span class="ruta">muestra/informe-ejemplo.html</span></a></li>
+      <li><a href="muestra/presentacion-ejemplo.html"><span class="nombre">Presentación de ejemplo</span><span class="que">13 láminas con gráficos del set.</span><span class="ruta">muestra/presentacion-ejemplo.html</span></a></li>
+      </ul>
+  </section>
+
+  </main>
+
+</body>
+</html>

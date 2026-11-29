@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marca — muestra del sistema</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../dist/marca.css">
+<style>
+  /* Todo valor sale de ../dist/marca.css (variables --marca-*). No hay colores escritos a mano. */
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--marca-fondo-pagina); color:var(--marca-texto-principal);
+         font-family:var(--marca-tipografia-familia-cuerpo); font-size:var(--marca-tipografia-tamano-base);
+         line-height:var(--marca-tipografia-altura-linea-normal); }
+  .mono { font-family:var(--marca-tipografia-familia-mono); }
+  .wrap { max-width:var(--marca-layout-ancho-contenido); margin:0 auto; padding:0 var(--marca-espaciado-5); }
+  h1,h2,h3 { font-family:var(--marca-tipografia-familia-titulares); font-weight:var(--marca-tipografia-peso-extranegrita);
+             letter-spacing:var(--marca-tipografia-espaciado-letras-titular); line-height:var(--marca-tipografia-altura-linea-titulo); }
+  a { color:var(--marca-marca-texto); }
+  :focus-visible { outline:var(--marca-forma-borde-medio) solid var(--marca-foco-anillo); outline-offset:3px; }
+
+  .hero { background-image:var(--marca-fondo-aurora); border-bottom:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); }
+  .hero .wrap { padding-top:var(--marca-espaciado-12); padding-bottom:var(--marca-espaciado-12); }
+  .hero .kick { font-family:var(--marca-tipografia-familia-mono); font-size:var(--marca-tipografia-tamano-xs);
+                letter-spacing:var(--marca-tipografia-espaciado-letras-etiqueta); text-transform:uppercase; color:var(--marca-senal-texto-grande); }
+  .hero h1 { font-size:clamp(var(--marca-tipografia-tamano-3xl), 7vw, var(--marca-tipografia-tamano-5xl)); margin:var(--marca-espaciado-3) 0; max-width:18ch; }
+  .hero p { color:var(--marca-texto-secundario); max-width:56ch; }
+  .bar { position:sticky; top:0; z-index:10; background:var(--marca-fondo-pagina); border-bottom:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); }
+  .bar .wrap { display:flex; gap:var(--marca-espaciado-4); align-items:center; justify-content:space-between; padding-top:var(--marca-espaciado-2); padding-bottom:var(--marca-espaciado-2); flex-wrap:wrap; }
+  .bar nav { display:flex; gap:var(--marca-espaciado-4); flex-wrap:wrap; font-size:var(--marca-tipografia-tamano-xs); }
+  .bar nav a { text-decoration:none; color:var(--marca-texto-secundario); font-weight:var(--marca-tipografia-peso-seminegrita); }
+  .bar nav a:hover { color:var(--marca-marca-texto); }
+
+  section.blk { padding:var(--marca-espaciado-12) 0 var(--marca-espaciado-4); }
+  section.blk h2 { font-size:var(--marca-tipografia-tamano-2xl); margin-bottom:var(--marca-espaciado-2); }
+  section.blk .sub { color:var(--marca-texto-secundario); max-width:70ch; margin-bottom:var(--marca-espaciado-6); }
+  h3.lbl { font-size:var(--marca-tipografia-tamano-xs); letter-spacing:var(--marca-tipografia-espaciado-letras-etiqueta); text-transform:uppercase;
+           color:var(--marca-texto-tenue); font-family:var(--marca-tipografia-familia-mono); font-weight:var(--marca-tipografia-peso-medio);
+           margin:var(--marca-espaciado-6) 0 var(--marca-espaciado-2); }
+
+  .btn { font:inherit; font-weight:var(--marca-tipografia-peso-seminegrita); font-size:var(--marca-tipografia-tamano-xs); padding:var(--marca-espaciado-2) var(--marca-espaciado-4);
+         border-radius:var(--marca-forma-radio-md); border:var(--marca-forma-borde-fino) solid transparent; cursor:pointer;
+         transition:transform var(--marca-movimiento-duracion-rapida) var(--marca-movimiento-curva-entrada), background-color var(--marca-movimiento-duracion-rapida) var(--marca-movimiento-curva-continua); }
+  .btn:hover { transform:translateY(-2px); }
+  .btn.p { background:var(--marca-marca-fuerte); color:var(--marca-marca-sobre-fuerte); }
+  .btn.s { background:var(--marca-senal-relleno); color:var(--marca-senal-sobre-relleno); }
+  .btn.o { background:transparent; color:var(--marca-marca-texto); border-color:var(--marca-borde-fuerte); }
+  .pill { display:inline-block; font-size:var(--marca-tipografia-tamano-xs); font-weight:var(--marca-tipografia-peso-negrita); padding:2px var(--marca-espaciado-3); border-radius:var(--marca-forma-radio-pildora); }
+  .pill.m { background:var(--marca-marca-suave); color:var(--marca-marca-sobre-suave); }
+  .pill.s { background:var(--marca-senal-suave); color:var(--marca-senal-sobre-suave); }
+  .row { display:flex; gap:var(--marca-espaciado-3); flex-wrap:wrap; align-items:center; }
+
+  .strip { display:grid; grid-template-columns:repeat(11,minmax(0,1fr)); border-radius:var(--marca-forma-radio-md); overflow:hidden; }
+  .strip div { height:3.5rem; overflow:hidden; padding:var(--marca-espaciado-1) var(--marca-espaciado-1); display:flex; align-items:flex-end; font-family:var(--marca-tipografia-familia-mono); font-size:var(--marca-tipografia-tamano-2xs); }
+  .strip.dat { grid-template-columns:repeat(8,minmax(0,1fr)); }
+  .sem { display:grid; grid-template-columns:repeat(auto-fill,minmax(11rem,1fr)); gap:var(--marca-espaciado-3); }
+  .sem div { border:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); border-radius:var(--marca-forma-radio-md); overflow:hidden; font-size:var(--marca-tipografia-tamano-xs); }
+  .sem i { display:block; height:2.2rem; }
+  .sem span { display:block; padding:var(--marca-espaciado-2); font-family:var(--marca-tipografia-familia-mono); font-size:var(--marca-tipografia-tamano-2xs); color:var(--marca-texto-secundario); }
+  .chips { display:flex; flex-wrap:wrap; gap:var(--marca-espaciado-2); }
+  .chip { display:inline-flex; align-items:center; gap:var(--marca-espaciado-2); font-weight:var(--marca-tipografia-peso-seminegrita); font-size:var(--marca-tipografia-tamano-xs);
+          padding:var(--marca-espaciado-1) var(--marca-espaciado-3) var(--marca-espaciado-1) var(--marca-espaciado-2); border:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); border-radius:var(--marca-forma-radio-pildora); }
+  .chip i { width:.6rem; height:.6rem; border-radius:50%; }
+  .levels { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:var(--marca-espaciado-2); max-width:34rem; }
+  .lv { border-radius:var(--marca-forma-radio-md); padding:var(--marca-espaciado-3) var(--marca-espaciado-1); text-align:center; font-weight:var(--marca-tipografia-peso-negrita); font-size:var(--marca-tipografia-tamano-xs); color:var(--marca-fondo-pagina); }
+
+  .type .t { display:flex; gap:var(--marca-espaciado-4); align-items:baseline; border-bottom:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); padding:var(--marca-espaciado-2) 0; }
+  .type .t small { width:7rem; flex:none; color:var(--marca-texto-tenue); font-family:var(--marca-tipografia-familia-mono); font-size:var(--marca-tipografia-tamano-2xs); }
+  .fam { display:grid; grid-template-columns:repeat(auto-fit,minmax(16rem,1fr)); gap:var(--marca-espaciado-6); }
+  .fam .big { font-size:var(--marca-tipografia-tamano-3xl); line-height:var(--marca-tipografia-altura-linea-apretada); }
+
+  .sp { display:flex; flex-direction:column; gap:var(--marca-espaciado-1); }
+  .sp div { display:flex; align-items:center; gap:var(--marca-espaciado-3); font-family:var(--marca-tipografia-familia-mono); font-size:var(--marca-tipografia-tamano-2xs); color:var(--marca-texto-secundario); }
+  .sp i { display:block; height:.8rem; background:var(--marca-marca-fuerte); border-radius:2px; }
+  .rad { display:flex; gap:var(--marca-espaciado-4); flex-wrap:wrap; }
+  .rad div { width:5.5rem; height:4rem; background:var(--marca-fondo-elevado); border:var(--marca-forma-borde-medio) solid var(--marca-borde-fuerte); display:flex; align-items:center; justify-content:center; font-family:var(--marca-tipografia-familia-mono); font-size:var(--marca-tipografia-tamano-2xs); }
+
+  .motion { display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:var(--marca-espaciado-4); }
+  .mcard { border:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); border-radius:var(--marca-forma-radio-lg); padding:var(--marca-espaciado-4); background:var(--marca-fondo-superficie); }
+  .mcard h3 { font-size:var(--marca-tipografia-tamano-lg); margin-bottom:var(--marca-espaciado-1); }
+  .mcard p { color:var(--marca-texto-secundario); font-size:var(--marca-tipografia-tamano-xs); margin-bottom:var(--marca-espaciado-3); }
+  .stage { height:5.5rem; display:flex; gap:var(--marca-espaciado-2); align-items:flex-end; margin-bottom:var(--marca-espaciado-3); }
+  .stage .b { flex:1; background:var(--marca-marca-fuerte); border-radius:var(--marca-forma-radio-sm) var(--marca-forma-radio-sm) 0 0; transform-origin:bottom; }
+  .stage .b:nth-child(2n) { background:var(--marca-senal-relleno); }
+  .stage .card { flex:1; height:3rem; background:var(--marca-marca-suave); border-radius:var(--marca-forma-radio-md); }
+  .stage .dot { width:3.2rem; height:3.2rem; border-radius:50%; background:var(--marca-senal-relleno); margin:auto; }
+  .tokens-m { font-family:var(--marca-tipografia-familia-mono); font-size:var(--marca-tipografia-tamano-2xs); color:var(--marca-texto-tenue); margin-top:var(--marca-espaciado-3); }
+  #estado-rm { font-family:var(--marca-tipografia-familia-mono); font-size:var(--marca-tipografia-tamano-xs); color:var(--marca-texto-secundario); margin-bottom:var(--marca-espaciado-4); }
+
+  @media (prefers-reduced-motion:no-preference){
+    .play-entrada .card { animation:sube var(--marca-movimiento-duracion-entrada) var(--marca-movimiento-curva-entrada) both; }
+    .play-entrada .card:nth-child(2){ animation-delay:var(--marca-movimiento-duracion-escalonado); }
+    .play-entrada .card:nth-child(3){ animation-delay:calc(var(--marca-movimiento-duracion-escalonado) * 2); }
+    .play-entrada .card:nth-child(4){ animation-delay:calc(var(--marca-movimiento-duracion-escalonado) * 3); }
+    .play-grafico .b { animation:crece var(--marca-movimiento-duracion-entrada) var(--marca-movimiento-curva-entrada) both; }
+    .play-grafico .b:nth-child(2){ animation-delay:var(--marca-movimiento-duracion-escalonado); }
+    .play-grafico .b:nth-child(3){ animation-delay:calc(var(--marca-movimiento-duracion-escalonado) * 2); }
+    .play-grafico .b:nth-child(4){ animation-delay:calc(var(--marca-movimiento-duracion-escalonado) * 3); }
+    .play-grafico .b:nth-child(5){ animation-delay:calc(var(--marca-movimiento-duracion-escalonado) * 4); }
+    .play-enfasis .dot { animation:pulso var(--marca-movimiento-duracion-lenta) var(--marca-movimiento-curva-enfasis) 2; }
+    .rev { opacity:0; transform:translateY(var(--marca-espaciado-4)); transition:opacity var(--marca-movimiento-duracion-lenta) var(--marca-movimiento-curva-entrada), transform var(--marca-movimiento-duracion-lenta) var(--marca-movimiento-curva-entrada); }
+    .rev.in { opacity:1; transform:none; }
+    .estado-demo { transition:background-color var(--marca-movimiento-duracion-media) var(--marca-movimiento-curva-continua), transform var(--marca-movimiento-duracion-media) var(--marca-movimiento-curva-entrada); }
+  }
+  .estado-demo { height:3.2rem; border-radius:var(--marca-forma-radio-md); background:var(--marca-fondo-elevado); border:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); display:flex; align-items:center; justify-content:center; font-size:var(--marca-tipografia-tamano-xs); cursor:pointer; margin-bottom:var(--marca-espaciado-3); }
+  .estado-demo:hover { background:var(--marca-marca-suave); transform:scale(1.03); }
+  @keyframes sube { from { opacity:0; transform:translateY(var(--marca-espaciado-4)); } to { opacity:1; transform:none; } }
+  @keyframes crece { from { transform:scaleY(0); } to { transform:scaleY(1); } }
+  @keyframes pulso { 50% { transform:scale(1.35); } }
+
+  /* ---- Patrones de movimiento adicionales ---- */
+  .progreso { position:fixed; top:0; left:0; right:0; height:3px; z-index:50; background:var(--marca-senal-relleno); transform-origin:left; transform:scaleX(0); }
+  .cifra { font-family:var(--marca-tipografia-familia-titulares); font-weight:var(--marca-tipografia-peso-extranegrita); font-size:var(--marca-tipografia-tamano-4xl); letter-spacing:var(--marca-tipografia-espaciado-letras-titular); color:var(--marca-senal-texto-grande); margin:auto 0; }
+  .linea { width:100%; height:100%; overflow:visible; }
+  .linea path { fill:none; stroke:var(--marca-marca-fuerte); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:0; }
+  .linea circle { fill:var(--marca-senal-relleno); }
+  .palabras { font-family:var(--marca-tipografia-familia-titulares); font-weight:var(--marca-tipografia-peso-extranegrita); font-size:var(--marca-tipografia-tamano-xl); line-height:var(--marca-tipografia-altura-linea-titulo); }
+  .palabras .m { display:inline-block; overflow:hidden; vertical-align:top; }
+  .palabras .w { display:inline-block; }
+  .mini-consola { background:var(--marca-consola-fondo); border:var(--marca-forma-borde-fino) solid var(--marca-consola-borde); border-radius:var(--marca-forma-radio-md); padding:var(--marca-espaciado-3); width:100%; min-height:5rem; font-family:var(--marca-tipografia-familia-mono); font-size:var(--marca-tipografia-tamano-xs); color:var(--marca-consola-texto); font-variant-ligatures:none; }
+  .mini-consola .p { color:var(--marca-consola-prompt); } .mini-consola .o { color:var(--marca-consola-texto-tenue); display:block; } .mini-consola .ok { color:var(--marca-consola-ok); }
+  .mini-consola .cur { display:inline-block; width:.55em; height:1.05em; background:var(--marca-consola-cursor); vertical-align:-.15em; }
+  .deck { position:relative; width:100%; aspect-ratio:16/9; border-radius:var(--marca-forma-radio-md); overflow:hidden; border:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); container-type:inline-size; }
+  .sl { position:absolute; inset:0; padding:6cqw; opacity:0; pointer-events:none; display:flex; flex-direction:column; justify-content:center; }
+  .sl.on { opacity:1; pointer-events:auto; }
+  .sl .k { font-family:var(--marca-tipografia-familia-mono); font-size:3cqw; letter-spacing:var(--marca-tipografia-espaciado-letras-etiqueta); text-transform:uppercase; }
+  .sl .t { font-family:var(--marca-tipografia-familia-titulares); font-weight:var(--marca-tipografia-peso-extranegrita); font-size:8cqw; line-height:var(--marca-tipografia-altura-linea-apretada); letter-spacing:var(--marca-tipografia-espaciado-letras-titular); margin-top:2cqw; }
+  .sl.osc { background:var(--marca-neutro-fondo-oscuro); color:var(--marca-neutro-50); } .sl.osc .k { color:var(--marca-violeta-300); }
+  .sl.cla { background:var(--marca-neutro-fondo-claro); color:var(--marca-neutro-900); } .sl.cla .k { color:var(--marca-azul-700); }
+  .tabs { position:relative; display:flex; gap:var(--marca-espaciado-1); border-bottom:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); width:100%; }
+  .tabs button { font:inherit; font-size:var(--marca-tipografia-tamano-xs); font-weight:var(--marca-tipografia-peso-seminegrita); background:none; border:0; color:var(--marca-texto-secundario); padding:var(--marca-espaciado-2) var(--marca-espaciado-3); cursor:pointer; }
+  .tabs button[aria-selected="true"] { color:var(--marca-marca-texto); }
+  .tabs .ind { position:absolute; bottom:-1px; left:0; height:var(--marca-forma-borde-medio); background:var(--marca-marca-fuerte); width:1px; transform-origin:left; }
+  .toast-zona { width:100%; display:flex; justify-content:center; align-items:flex-end; height:100%; overflow:hidden; }
+  .toast { display:flex; gap:var(--marca-espaciado-2); align-items:center; background:var(--marca-fondo-elevado); border:var(--marca-forma-borde-fino) solid var(--marca-borde-fuerte); border-radius:var(--marca-forma-radio-md); padding:var(--marca-espaciado-2) var(--marca-espaciado-4); font-size:var(--marca-tipografia-tamano-xs); opacity:0; transform:translateY(120%); }
+  .toast i { width:.6rem; height:.6rem; border-radius:50%; background:var(--marca-estado-exito); }
+  .acordeon { width:100%; border:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); border-radius:var(--marca-forma-radio-md); background:var(--marca-fondo-superficie); }
+  .acordeon button { width:100%; display:flex; justify-content:space-between; align-items:center; font:inherit; font-size:var(--marca-tipografia-tamano-xs); font-weight:var(--marca-tipografia-peso-seminegrita); background:none; border:0; color:var(--marca-texto-principal); padding:var(--marca-espaciado-3); cursor:pointer; }
+  .acordeon .cuerpo { display:grid; grid-template-rows:0fr; }
+  .acordeon .cuerpo > div { overflow:hidden; }
+  .acordeon .cuerpo p { padding:0 var(--marca-espaciado-3) var(--marca-espaciado-3); margin:0; color:var(--marca-texto-secundario); font-size:var(--marca-tipografia-tamano-xs); }
+  .acordeon.abierto .cuerpo { grid-template-rows:1fr; }
+  .acordeon .chev { display:inline-block; }
+  .acordeon.abierto .chev { transform:rotate(180deg); }
+  .datos-b .b { flex:1; height:100%; background:var(--marca-marca-fuerte); border-radius:var(--marca-forma-radio-sm) var(--marca-forma-radio-sm) 0 0; transform-origin:bottom; transform:scaleY(var(--v)); }
+  .datos-b .b:nth-child(2n) { background:var(--marca-senal-relleno); }
+  .esqueleto { width:100%; display:flex; flex-direction:column; gap:var(--marca-espaciado-2); }
+  .esqueleto .sq { height:.8rem; border-radius:var(--marca-forma-radio-sm); background:var(--marca-fondo-elevado); border:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); }
+  .esqueleto .real { color:var(--marca-texto-secundario); font-size:var(--marca-tipografia-tamano-xs); }
+  @media (prefers-reduced-motion:no-preference){
+    .play-linea path { animation:dibuja var(--marca-movimiento-duracion-entrada) var(--marca-movimiento-curva-entrada) both; }
+    .play-linea circle { animation:aparece var(--marca-movimiento-duracion-media) var(--marca-movimiento-curva-entrada) var(--marca-movimiento-duracion-entrada) both; }
+    .play-palabras .w { animation:palabra var(--marca-movimiento-duracion-lenta) var(--marca-movimiento-curva-entrada) both; animation-delay:calc(var(--i) * var(--marca-movimiento-duracion-escalonado)); }
+    .sl { transition:opacity var(--marca-movimiento-duracion-media) var(--marca-movimiento-curva-salida), transform var(--marca-movimiento-duracion-media) var(--marca-movimiento-curva-salida); transform:translateX(6%); }
+    .sl.on { transition-timing-function:var(--marca-movimiento-curva-entrada); transform:none; }
+    .sl.out { transform:translateX(-6%); }
+    .tabs .ind { transition:transform var(--marca-movimiento-duracion-media) var(--marca-movimiento-curva-continua), width var(--marca-movimiento-duracion-media) var(--marca-movimiento-curva-continua); }
+    .toast.in { animation:toast-entra var(--marca-movimiento-duracion-media) var(--marca-movimiento-curva-entrada) both; }
+    .toast.out { animation:toast-sale var(--marca-movimiento-duracion-rapida) var(--marca-movimiento-curva-salida) both; }
+    .acordeon .cuerpo { transition:grid-template-rows var(--marca-movimiento-duracion-media) var(--marca-movimiento-curva-continua); }
+    .acordeon .chev { transition:transform var(--marca-movimiento-duracion-media) var(--marca-movimiento-curva-continua); }
+    .datos-b .b { transition:transform var(--marca-movimiento-duracion-lenta) var(--marca-movimiento-curva-entrada); }
+    .esqueleto.cargando .sq { animation:pulso-carga var(--marca-movimiento-duracion-lenta) var(--marca-movimiento-curva-continua) infinite alternate; }
+    .esqueleto .real { animation:aparece var(--marca-movimiento-duracion-media) var(--marca-movimiento-curva-entrada) both; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation-duration:var(--marca-movimiento-duracion-media); animation-timing-function:var(--marca-movimiento-curva-continua); }
+  }
+  .toast.visible { opacity:1; transform:none; }
+  @keyframes dibuja { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+  @keyframes aparece { from { opacity:0; } to { opacity:1; } }
+  @keyframes palabra { from { transform:translateY(105%); opacity:0; } to { transform:none; opacity:1; } }
+  @keyframes toast-entra { from { opacity:0; transform:translateY(120%); } to { opacity:1; transform:none; } }
+  @keyframes toast-sale { from { opacity:1; transform:none; } to { opacity:0; transform:translateY(120%); } }
+  @keyframes pulso-carga { from { opacity:.45; } to { opacity:1; } }
+
+  .console { background:var(--marca-consola-fondo); border:var(--marca-forma-borde-fino) solid var(--marca-consola-borde); border-radius:var(--marca-forma-radio-md); overflow:hidden; font-family:var(--marca-tipografia-familia-mono); max-width:40rem; font-variant-ligatures:none; }
+  .console .cb { display:flex; justify-content:space-between; padding:6px var(--marca-espaciado-3); background:var(--marca-consola-barra); border-bottom:var(--marca-forma-borde-fino) solid var(--marca-consola-borde-barra); font-size:var(--marca-tipografia-tamano-2xs); letter-spacing:.06em; color:var(--marca-consola-texto-tenue); }
+  .console .cb i { font-style:normal; color:var(--marca-consola-ok); }
+  .console pre { padding:var(--marca-espaciado-3) var(--marca-espaciado-4); font:inherit; font-size:var(--marca-tipografia-tamano-xs); line-height:1.75; color:var(--marca-consola-texto-atenuado); overflow-x:auto; }
+  .console .p { color:var(--marca-consola-prompt); } .console .cmd { color:var(--marca-consola-texto); }
+  .console .o { color:var(--marca-consola-texto-tenue); } .console .ok { color:var(--marca-consola-ok); }
+  .console .k { color:var(--marca-consola-clave); } .console .s { color:var(--marca-consola-cadena); } .console .n { color:var(--marca-consola-numero); }
+  .console .cur { display:inline-block; width:.55em; height:1.05em; background:var(--marca-consola-cursor); vertical-align:-.15em; }
+  @media (prefers-reduced-motion:no-preference){ .console .cur { animation:parpadeo 1.1s steps(1) infinite; } }
+  @keyframes parpadeo { 50% { opacity:0; } }
+  code.inl { font-family:var(--marca-tipografia-familia-mono); font-size:.86em; background:var(--marca-marca-suave); color:var(--marca-marca-sobre-suave); padding:1px 6px; border-radius:var(--marca-forma-radio-sm); }
+
+  .aurora { background-image:var(--marca-fondo-aurora); border:var(--marca-forma-borde-fino) solid var(--marca-borde-suave); border-radius:var(--marca-forma-radio-lg); padding:var(--marca-espaciado-8) var(--marca-espaciado-6); }
+  footer { padding:var(--marca-espaciado-12) 0; color:var(--marca-texto-tenue); font-size:var(--marca-tipografia-tamano-xs); }
+</style>
+</head>
+<body>
+<div class="progreso" id="progreso"></div>
+<header class="hero"><div class="wrap">
+  <div class="kick">Marca · v0.6.0</div>
+  <h1>Menos ruido, más señal</h1>
+  <p>Muestra del sistema de diseño (RFC-011). Todo lo que ves sale de <code class="inl">../dist/marca.css</code>: cambia un token, regenera y esta página cambia sin tocar su CSS.</p>
+</div></header>
+
+<div class="bar"><div class="wrap">
+  <nav><a href="#color">Color</a><a href="#tipo">Tipografía</a><a href="#forma">Espacio y forma</a><a href="#mov">Movimiento</a><a href="#consola">Consola</a><a href="#comp">Componentes</a><a href="#fondo">Fondo</a></nav>
+  <div class="row"><span class="mono" id="modo-etiqueta" style="font-size:var(--marca-tipografia-tamano-2xs);color:var(--marca-texto-tenue)"></span>
+    <button class="btn o" id="alternar" type="button">Alternar claro / oscuro</button></div>
+</div></div>
+
+<main class="wrap">
+<section class="blk" id="color">
+  <h2>Color</h2>
+  <p class="sub">Tres escalas de 11 pasos. Texto sobre fondo claro usa los pasos 700 a 900; los pasos 400 a 500 son para superficies, relleno y fondos oscuros. Azul eléctrico + ámbar sobre azul noche.</p>
+  <h3 class="lbl">Primitivos</h3><div id="escalas"></div>
+  <h3 class="lbl">Semánticos (cambian con el modo)</h3><div class="sem" id="semanticos"></div>
+  <h3 class="lbl">Datos · 8 posiciones</h3><div class="strip dat" id="datos"></div>
+  <h3 class="lbl">Dominios del portafolio (texto seguro + relleno)</h3><div class="chips" id="dominios"></div>
+  <h3 class="lbl">Nivel 1 a 5 · ordinal por luminosidad, no por tono</h3><div class="levels" id="niveles"></div>
+  <h3 class="lbl">Estado</h3><div class="chips" id="estados"></div>
+</section>
+
+<section class="blk" id="tipo">
+  <h2>Tipografía</h2>
+  <p class="sub">Bricolage Grotesque para titulares, Plus Jakarta Sans para el cuerpo y JetBrains Mono para código, cifras y etiquetas. Escala modular de razón 1,25.</p>
+  <div class="fam">
+    <div><h3 class="lbl">Titulares</h3><div class="big" style="font-family:var(--marca-tipografia-familia-titulares);font-weight:var(--marca-tipografia-peso-extranegrita)">Los agentes pasan de demo a infraestructura</div></div>
+    <div><h3 class="lbl">Cuerpo</h3><p>Un informe corto debe poder leerse en cinco minutos y dejar claro qué cambió, por qué importa y qué sigue. <strong>Ñandú, canción, ¿qué más?</strong></p></div>
+    <div><h3 class="lbl">Mono</h3><p class="mono">0123456789 · +312 % · 2026-11-14<br>0O 1lI rn m {} [] ()</p></div>
+  </div>
+  <h3 class="lbl">Escala</h3><div class="type" id="escala-tipo"></div>
+</section>
+
+<section class="blk" id="forma">
+  <h2>Espacio y forma</h2>
+  <p class="sub">Base de 4 px. Sin sombras: la elevación se expresa con superficie y borde.</p>
+  <div class="row" style="align-items:flex-start;gap:var(--marca-espaciado-12)">
+    <div><h3 class="lbl">Espaciado</h3><div class="sp" id="espacios"></div></div>
+    <div><h3 class="lbl">Radios</h3><div class="rad" id="radios"></div></div>
+  </div>
+</section>
+
+<section class="blk" id="mov">
+  <h2>Movimiento</h2>
+  <p class="sub">El movimiento explica, no decora. Diecisiete patrones. Todo va bajo <code class="inl">prefers-reduced-motion</code>: con la preferencia activa, el estado final aparece sin animar.</p>
+  <div id="estado-rm"></div>
+  <div class="motion">
+    <div class="mcard"><h3>Entrada escalonada</h3><p>Los elementos entran uno tras otro.</p>
+      <div class="stage" id="s-entrada"><div class="card"></div><div class="card"></div><div class="card"></div><div class="card"></div></div>
+      <button class="btn p" data-play="entrada">Reproducir</button>
+      <div class="tokens-m">entrada 900ms · curva entrada · escalonado 70ms</div></div>
+    <div class="mcard"><h3>Entrada de un gráfico</h3><p>Las series aparecen en orden.</p>
+      <div class="stage" id="s-grafico"><div class="b" style="height:40%"></div><div class="b" style="height:75%"></div><div class="b" style="height:55%"></div><div class="b" style="height:95%"></div><div class="b" style="height:65%"></div></div>
+      <button class="btn p" data-play="grafico">Reproducir</button>
+      <div class="tokens-m">entrada 900ms · curva entrada</div></div>
+    <div class="mcard"><h3>Transición de estado</h3><p>Pasa el cursor por el bloque.</p>
+      <div class="estado-demo" tabindex="0">hover / foco</div>
+      <div class="tokens-m">media 300ms · curva continua</div></div>
+    <div class="mcard"><h3>Énfasis puntual</h3><p>Un pulso, dos veces, y se detiene.</p>
+      <div class="stage" id="s-enfasis"><div class="dot"></div></div>
+      <button class="btn p" data-play="enfasis">Reproducir</button>
+      <div class="tokens-m">lenta 600ms · curva énfasis</div></div>
+    <div class="mcard"><h3>Revelado al hacer scroll</h3><p>Los bloques aparecen al entrar en pantalla.</p>
+      <div class="stage"><div class="card rev" style="height:3rem">1</div><div class="card rev" style="height:3rem">2</div><div class="card rev" style="height:3rem">3</div></div>
+      <div class="tokens-m">lenta 600ms · curva entrada · IntersectionObserver</div></div>
+    <div class="mcard"><h3>Contador de cifra</h3><p>La cifra sube hasta su valor.</p>
+      <div class="stage"><div class="cifra" id="cifra" data-hasta="312" data-prefijo="+" data-sufijo=" %">+312 %</div></div>
+      <button class="btn p" data-fn="contador">Reproducir</button>
+      <div class="tokens-m">entrada 900ms · ease-out (aproxima la curva entrada)</div></div>
+    <div class="mcard"><h3>Línea que se dibuja</h3><p>El trazo se dibuja y remata con un punto de señal.</p>
+      <div class="stage" id="s-linea"><svg class="linea" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 50 L40 38 L78 44 L116 22 L154 28 L192 8"/><circle cx="192" cy="8" r="4"/></svg></div>
+      <button class="btn p" data-play="linea">Reproducir</button>
+      <div class="tokens-m">entrada 900ms · curva entrada · punto tras la línea</div></div>
+    <div class="mcard"><h3>Texto por palabras</h3><p>El titular entra palabra a palabra.</p>
+      <div class="stage" style="align-items:center"><div class="palabras" id="s-palabras" data-texto="Menos ruido, más señal"></div></div>
+      <button class="btn p" data-play="palabras">Reproducir</button>
+      <div class="tokens-m">lenta 600ms · curva entrada · escalonado 70ms</div></div>
+    <div class="mcard"><h3>Máquina de escribir</h3><p>Una consola que teclea el comando y responde.</p>
+      <div class="stage" style="align-items:stretch"><div class="mini-consola" id="maquina"></div></div>
+      <button class="btn p" data-fn="maquina">Reproducir</button>
+      <div class="tokens-m">35 ms por carácter · salida en 180 ms</div></div>
+    <div class="mcard"><h3>Cambio entre láminas</h3><p>La lámina sale hacia un lado y la nueva entra; alternan oscuro y claro.</p>
+      <div class="deck" id="deck">
+        <div class="sl osc on"><div class="k">Radar · semana 46</div><div class="t">Los agentes pasan a infraestructura</div></div>
+        <div class="sl cla"><div class="k">Hallazgo 2 de 5</div><div class="t">RAG y agentes concentran la conversación</div></div>
+        <div class="sl osc"><div class="k">Siguiente paso</div><div class="t">Elegir qué profundizar</div></div>
+      </div>
+      <div class="row" style="margin-top:var(--marca-espaciado-3)"><button class="btn o" data-deck="-1">‹ Anterior</button><button class="btn p" data-deck="1">Siguiente ›</button></div>
+      <div class="tokens-m">media 300ms · salida al irse, entrada al llegar</div></div>
+    <div class="mcard"><h3>Pestañas con indicador</h3><p>El subrayado se desliza y cambia de ancho.</p>
+      <div class="stage" style="align-items:flex-start"><div class="tabs" id="tabs" role="tablist"><button role="tab" aria-selected="true">Resumen</button><button role="tab" aria-selected="false">Tendencias</button><button role="tab" aria-selected="false">Fuentes</button><div class="ind"></div></div></div>
+      <div class="tokens-m">media 300ms · curva continua</div></div>
+    <div class="mcard"><h3>Aviso (toast)</h3><p>Entra con curva de entrada y sale con la de salida.</p>
+      <div class="stage"><div class="toast-zona"><div class="toast" id="toast"><i></i>Resumen guardado</div></div></div>
+      <button class="btn p" data-fn="toast">Mostrar aviso</button>
+      <div class="tokens-m">entra 300ms · sale 180ms · 2,4 s visible</div></div>
+    <div class="mcard"><h3>Expandir y colapsar</h3><p>El contenido se abre sin saltos y la flecha gira.</p>
+      <div class="stage" style="align-items:flex-start;height:auto;min-height:5.5rem"><div class="acordeon" id="acordeon"><button type="button" aria-expanded="false">¿Cómo se calcula la tendencia? <span class="chev">▾</span></button><div class="cuerpo"><div><p>Menciones ponderadas por semana contra su media móvil. Sin línea base no hay estado.</p></div></div></div></div>
+      <div class="tokens-m">media 300ms · curva continua · única excepción a «solo transform»</div></div>
+    <div class="mcard"><h3>Cambio de datos</h3><p>Las barras se transforman, no saltan.</p>
+      <div class="stage datos-b" id="s-datos"><div class="b" style="--v:.4"></div><div class="b" style="--v:.75"></div><div class="b" style="--v:.55"></div><div class="b" style="--v:.95"></div><div class="b" style="--v:.65"></div></div>
+      <button class="btn p" data-fn="datos">Cambiar datos</button>
+      <div class="tokens-m">lenta 600ms · curva entrada · transform</div></div>
+    <div class="mcard"><h3>Carga y contenido</h3><p>Un pulso de opacidad mientras carga; el contenido aparece con un fundido.</p>
+      <div class="stage" style="align-items:flex-start;height:auto;min-height:5.5rem"><div class="esqueleto" id="esqueleto"><div class="sq" style="width:80%"></div><div class="sq" style="width:60%"></div><div class="sq" style="width:70%"></div></div></div>
+      <button class="btn p" data-fn="carga">Simular carga</button>
+      <div class="tokens-m">pulso 600ms mientras dura la carga · sin degradados</div></div>
+    <div class="mcard"><h3>Cambio de modo</h3><p>El cambio claro ↔ oscuro funde toda la página.</p>
+      <div class="stage" style="align-items:center"><span class="pill m">View Transitions</span></div>
+      <button class="btn p" data-fn="modo">Alternar modo</button>
+      <div class="tokens-m">media 300ms · curva continua · sin soporte: cambio directo</div></div>
+    <div class="mcard"><h3>Progreso de scroll</h3><p>La línea de acento en el borde superior de esta página.</p>
+      <div class="stage" style="align-items:center"><span class="mono" id="pct" style="color:var(--marca-senal-texto-grande);font-size:var(--marca-tipografia-tamano-xl)">0 %</span></div>
+      <div class="tokens-m">sin transición: sigue al dedo, no se suaviza</div></div>
+  </div>
+</section>
+
+<section class="blk" id="consola">
+  <h2>Consola</h2>
+  <p class="sub">Siempre oscura, también en modo claro. Plana: sin degradados ni resplandores. Ligaduras apagadas.</p>
+  <div class="console"><div class="cb"><span>~/atalaya · bash</span><span><i>●</i> conectado</span></div><pre><span class="p">$</span> <span class="cmd">atalaya resumen --semana 46</span>
+<span class="o">entidades con estado</span>  <span class="k">agentes</span>  <span class="n">+18,2 %</span>  <span class="ok">en alza</span>
+<span class="o">candidatos nuevos</span>     <span class="k">MCP</span>      <span class="n">+96,5 %</span>  <span class="s">emergente</span>
+<span class="ok">✓</span> <span class="o">resumen guardado en digests/2026-W46.html</span>
+<span class="p">$</span> <span class="cur"></span></pre></div>
+  <p class="sub" style="margin-top:var(--marca-espaciado-4)">Código en línea: <code class="inl">GroupKFold(n_splits=5)</code>.</p>
+</section>
+
+<section class="blk" id="comp">
+  <h2>Componentes de ejemplo</h2>
+  <p class="sub">Solo para ver los tokens en uso; las plantillas reales llegan en H2 y H3.</p>
+  <div class="row"><button class="btn p">Acción principal</button><button class="btn s">Acento de señal</button><button class="btn o">Secundaria</button>
+    <span class="pill m">en alza</span><span class="pill s">emergente</span></div>
+</section>
+
+<section class="blk" id="fondo">
+  <h2>Fondo «aurora»</h2>
+  <p class="sub">Un degradado difuso hecho con tokens. Vive solo como fondo (página, portada, lámina de apertura), nunca en componentes.</p>
+  <div class="aurora"><h3 style="font-size:var(--marca-tipografia-tamano-xl)">Solo en fondos</h3><p style="color:var(--marca-texto-secundario)">Si necesitas un degradado en un botón, una tarjeta o un gráfico, la respuesta es no.</p></div>
+</section>
+</main>
+<footer class="wrap">Fuentes cargadas desde Google Fonts solo para esta muestra; en el portafolio se autoalojan con Fontsource. Generado desde <span class="mono">marca v0.6.0</span>.</footer>
+
+<script>
+const estilo = getComputedStyle(document.documentElement);
+const leer = nombre => estilo.getPropertyValue(nombre).trim();
+const raiz = document.documentElement;
+const PASOS = [50,100,200,300,400,500,600,700,800,900,950];
+const el = id => document.getElementById(id);
+
+function fijarModo(oscuro){
+  raiz.classList.toggle('dark', oscuro);
+  raiz.setAttribute('data-theme', oscuro ? 'dark' : 'light');
+  el('modo-etiqueta').textContent = oscuro ? 'modo oscuro' : 'modo claro';
+}
+fijarModo(location.hash === '#oscuro' || (location.hash !== '#claro' && window.matchMedia('(prefers-color-scheme: dark)').matches));
+
+el('escalas').innerHTML = ['azul','violeta','ambar','neutro'].map(tono =>
+  `<h3 class="lbl" style="margin-top:var(--marca-espaciado-3)">${tono}</h3><div class="strip">` +
+  PASOS.map((paso,i) => `<div style="background:var(--marca-${tono}-${paso});color:var(${i<5?'--marca-neutro-950':'--marca-neutro-50'})">${paso}</div>`).join('') + '</div>').join('');
+
+const SEM = ['fondo-pagina','fondo-superficie','fondo-elevado','borde-suave','borde-fuerte','texto-principal','texto-secundario','texto-tenue','marca-texto','marca-fuerte','marca-suave','senal-relleno','senal-texto-grande','senal-suave','foco-anillo'];
+el('semanticos').innerHTML = SEM.map(n => `<div><i style="background:var(--marca-${n})"></i><span>${n}</span></div>`).join('');
+
+el('datos').innerHTML = [1,2,3,4,5,6,7,8].map(n => `<div style="background:var(--marca-datos-${n});color:var(--marca-neutro-950)">${n}</div>`).join('');
+
+const DOMINIOS = [['data-engineering',1,'Data engineering'],['machine-learning',2,'Machine learning'],['ia',3,'IA'],['analitica',4,'Analytics'],['web',5,'Web'],['movil',6,'Mobile']];
+el('dominios').innerHTML = DOMINIOS.map(([clave,n,nombre]) => `<span class="chip" style="color:var(--marca-dominio-${clave})"><i style="background:var(--marca-datos-${n})"></i>${nombre}</span>`).join('');
+el('niveles').innerHTML = [1,2,3,4,5].map(n => `<div class="lv" style="background:var(--marca-nivel-${n})">Nivel ${n}<br>${'▮'.repeat(n)}${'▯'.repeat(5-n)}</div>`).join('');
+el('estados').innerHTML = ['exito','aviso','error','info'].map(n => `<span class="chip" style="color:var(--marca-estado-${n})"><i style="background:var(--marca-estado-${n})"></i>${n}</span>`).join('');
+
+const TAMANOS = [['5xl','Titular'],['4xl','Titular'],['3xl','Titular'],['2xl','Subtítulo'],['xl','Subtítulo'],['lg','Cuerpo grande'],['base','Cuerpo'],['xs','Etiqueta'],['2xs','Pie']];
+el('escala-tipo').innerHTML = TAMANOS.map(([n,texto]) => `<div class="t"><small>${n} · ${leer('--marca-tipografia-tamano-'+n)}</small><span style="font-size:var(--marca-tipografia-tamano-${n});font-family:var(--marca-tipografia-familia-titulares);font-weight:var(--marca-tipografia-peso-extranegrita);line-height:var(--marca-tipografia-altura-linea-titulo)">${texto}</span></div>`).join('');
+
+el('espacios').innerHTML = [1,2,3,4,5,6,8,10,12,16,20].map(n => `<div><span style="width:5.5rem">${n} · ${leer('--marca-espaciado-'+n)}</span><i style="width:var(--marca-espaciado-${n})"></i></div>`).join('');
+el('radios').innerHTML = ['sm','md','lg','xl','pildora'].map(n => `<div style="border-radius:var(--marca-forma-radio-${n})">${n}</div>`).join('');
+
+const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+el('estado-rm').textContent = reducir ? 'Preferencia activa: reducir movimiento. Las demostraciones muestran el estado final sin animar.' : 'Movimiento permitido. En el sistema operativo, "reducir movimiento" apaga todo lo de abajo.';
+document.querySelectorAll('[data-play]').forEach(boton => boton.addEventListener('click', () => {
+  const escena = el('s-' + boton.dataset.play);
+  const clase = 'play-' + boton.dataset.play;
+  escena.classList.remove(clase); void escena.offsetWidth; escena.classList.add(clase);
+}));
+const observador = new IntersectionObserver(entradas => entradas.forEach(entrada => { if (entrada.isIntersecting) { entrada.target.classList.add('in'); observador.unobserve(entrada.target); } }), { threshold: .4 });
+document.querySelectorAll('.rev').forEach((nodo, i) => { nodo.style.transitionDelay = `calc(var(--marca-movimiento-duracion-escalonado) * ${i})`; observador.observe(nodo); });
+
+// ---- Patrones de movimiento adicionales ----
+const pausa = ms => new Promise(listo => setTimeout(listo, ms));
+const formatear = new Intl.NumberFormat('es');
+
+function contador(){
+  const nodo = el('cifra'); const hasta = +nodo.dataset.hasta; const pre = nodo.dataset.prefijo; const suf = nodo.dataset.sufijo;
+  if (reducir) { nodo.textContent = pre + formatear.format(hasta) + suf; return; }
+  const duracion = parseFloat(leer('--marca-movimiento-duracion-entrada')); const inicio = performance.now();
+  const paso = ahora => { const avance = Math.min(Math.max((ahora - inicio) / duracion, 0), 1); const suave = 1 - Math.pow(1 - avance, 4);
+    nodo.textContent = pre + formatear.format(Math.round(hasta * suave)) + suf; if (avance < 1) requestAnimationFrame(paso); };
+  requestAnimationFrame(paso);
+}
+
+const palabras = el('s-palabras');
+palabras.innerHTML = palabras.dataset.texto.split(' ').map((palabra, i) => `<span class="m"><span class="w" style="--i:${i}">${palabra}</span></span>`).join(' ');
+
+async function maquina(){
+  const nodo = el('maquina'); const comando = 'atalaya resumen --semana 46';
+  const salida = '<span class="o">3 entidades en alza</span><span class="ok">✓</span> <span class="o" style="display:inline">guardado</span>';
+  if (reducir) { nodo.innerHTML = `<span class="p">$</span> ${comando}<br>${salida}`; return; }
+  nodo.innerHTML = '<span class="p">$</span> <span id="tecla"></span><span class="cur"></span>';
+  for (const letra of comando) { el('tecla').textContent += letra; await pausa(35); }
+  await pausa(180); nodo.querySelector('.cur').remove(); nodo.insertAdjacentHTML('beforeend', '<br>' + salida);
+}
+
+let lamina = 0; const laminas = [...document.querySelectorAll('#deck .sl')];
+function cambiarLamina(delta){
+  const siguiente = (lamina + delta + laminas.length) % laminas.length; if (siguiente === lamina) return;
+  const saliente = laminas[lamina]; const entrante = laminas[siguiente];
+  saliente.classList.remove('on'); saliente.classList.add('out');
+  entrante.classList.remove('out'); entrante.classList.add('on');
+  setTimeout(() => saliente.classList.remove('out'), 400); lamina = siguiente;
+}
+document.querySelectorAll('[data-deck]').forEach(boton => boton.addEventListener('click', () => cambiarLamina(+boton.dataset.deck)));
+
+const pestanas = [...document.querySelectorAll('#tabs button')]; const indicador = document.querySelector('#tabs .ind');
+function moverIndicador(boton){
+  pestanas.forEach(otra => otra.setAttribute('aria-selected', otra === boton));
+  indicador.style.width = boton.offsetWidth + 'px'; indicador.style.transform = `translateX(${boton.offsetLeft}px)`;
+}
+pestanas.forEach(boton => boton.addEventListener('click', () => moverIndicador(boton)));
+moverIndicador(pestanas[0]);
+
+async function aviso(){
+  const nodo = el('toast'); nodo.classList.remove('in', 'out', 'visible');
+  if (reducir) { nodo.classList.add('visible'); await pausa(2400); nodo.classList.remove('visible'); return; }
+  void nodo.offsetWidth; nodo.classList.add('in', 'visible'); await pausa(2700);
+  nodo.classList.remove('in'); nodo.classList.add('out'); await pausa(220); nodo.classList.remove('out', 'visible');
+}
+
+const acordeon = el('acordeon');
+acordeon.querySelector('button').addEventListener('click', evento => {
+  const abierto = acordeon.classList.toggle('abierto'); evento.currentTarget.setAttribute('aria-expanded', abierto);
+});
+
+const juegos = [[.4,.75,.55,.95,.65],[.85,.35,.9,.5,.3],[.55,.6,.45,.7,.9]]; let juego = 0;
+function cambiarDatos(){ juego = (juego + 1) % juegos.length; document.querySelectorAll('#s-datos .b').forEach((barra, i) => barra.style.setProperty('--v', juegos[juego][i])); }
+
+async function carga(){
+  const caja = el('esqueleto');
+  caja.innerHTML = '<div class="sq" style="width:80%"></div><div class="sq" style="width:60%"></div><div class="sq" style="width:70%"></div>';
+  caja.classList.add('cargando'); await pausa(reducir ? 300 : 1800); caja.classList.remove('cargando');
+  caja.innerHTML = '<div class="real">1.284 menciones esta semana (+18,2 %).<br>Agentes y RAG concentran más de la mitad.</div>';
+}
+
+function alternarModo(){
+  const cambiar = () => fijarModo(!raiz.classList.contains('dark'));
+  if (document.startViewTransition && !reducir) document.startViewTransition(cambiar); else cambiar();
+}
+el('alternar').addEventListener('click', alternarModo);
+
+const acciones = { contador, maquina, toast: aviso, datos: cambiarDatos, carga, modo: alternarModo };
+document.querySelectorAll('[data-fn]').forEach(boton => boton.addEventListener('click', () => acciones[boton.dataset.fn]()));
+
+const barra = el('progreso'); const porcentaje = el('pct'); let pendiente = false;
+function actualizarProgreso(){
+  const total = document.documentElement.scrollHeight - innerHeight; const avance = total > 0 ? Math.min(scrollY / total, 1) : 0;
+  barra.style.transform = `scaleX(${avance})`; porcentaje.textContent = Math.round(avance * 100) + ' %'; pendiente = false;
+}
+addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(actualizarProgreso); } }, { passive: true });
+actualizarProgreso();
+</script>
+</body>
+</html>
