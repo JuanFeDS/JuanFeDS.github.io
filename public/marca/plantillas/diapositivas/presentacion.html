@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantilla de presentación — Marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../dist/marca.css">
+<link rel="stylesheet" href="diapositivas.css">
+</head>
+<body>
+<!-- Plantilla de presentación con datos de ejemplo. Reglas: fundamentos/diapositivas.md.
+     Cada lámina: data-tipo, título de acción (h2.titulo-accion), una evidencia, fuente y número de página.
+     Modo: "oscuro dark" para láminas oscuras, "claro" con data-theme="light" para las claras. -->
+<main class="escenario">
+
+  <section class="lamina portada oscuro dark fondo-aurora" data-tipo="portada">
+    <div class="kicker">Datos de ejemplo · 2026-11-14</div>
+    <h1>Radar tecnológico, semana 46</h1>
+    <p class="subtitulo">Qué se discute en inteligencia artificial y qué conviene profundizar</p>
+    <div class="firma">JuanFeDS<i>.</i></div>
+  </section>
+
+  <section class="lamina claro" data-theme="light" data-tipo="resumen-ejecutivo" data-seccion="Hallazgos">
+    <h2 class="titulo-accion">Dos entidades concentran <em>dos tercios</em> de la conversación y una tercera despega</h2>
+    <p class="subtitulo">Resumen ejecutivo: el argumento completo en cinco títulos</p>
+    <div class="cuerpo">
+      <ol class="lista-numerada">
+        <li data-paso="1"><span>Agentes y RAG suman dos de cada tres menciones de la semana</span><span class="ref">p. 4</span></li>
+        <li data-paso="2"><span>MCP multiplicó por ocho sus menciones en seis semanas</span><span class="ref">p. 5</span></li>
+        <li data-paso="3"><span>Las cinco entidades principales crecen, y MCP al doble de ritmo</span><span class="ref">p. 6</span></li>
+        <li data-paso="4"><span>Hacker News y GitHub aportan casi nueve de cada diez menciones de MCP</span><span class="ref">p. 8</span></li>
+        <li data-paso="5"><span><b>Proponemos profundizar en MCP ahora</b> y revisar la taxonomía cada mes</span><span class="ref">p. 10</span></li>
+      </ol>
+    </div>
+    <div class="pie"><span class="fuente"></span><span class="pagina"></span></div>
+  </section>
+
+  <section class="lamina separador oscuro dark solido" data-tipo="separador" data-seccion="Hallazgos">
+    <div class="numero">01</div>
+    <h2>Dónde está la conversación</h2>
+  </section>
+
+  <section class="lamina claro" data-theme="light" data-tipo="grafico" data-seccion="Hallazgos">
+    <h2 class="titulo-accion">Agentes y RAG suman <em>2.186 de las 3.336</em> menciones de la semana</h2>
+    <p class="subtitulo">Menciones ponderadas por entidad, semana 46</p>
+    <div class="cuerpo">
+      <div class="evidencia">
+        <div class="grafico" data-receta="barras-horizontales"></div>
+        <ul class="llamadas">
+          <li data-paso="1"><b>66 %</b>Agentes y RAG juntos</li>
+          <li data-paso="2"><b>311</b>MCP ya es la tercera entidad, por encima de todas las demás</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie"><span class="fuente">Fuente: arXiv, Hacker News y GitHub (2026-11-08 a 2026-11-14); radar tecnológico. Datos de ejemplo.</span><span class="pagina"></span></div>
+  </section>
+
+  <section class="lamina claro" data-theme="light" data-tipo="grafico" data-seccion="Hallazgos">
+    <h2 class="titulo-accion">MCP multiplicó <em>por ocho</em> sus menciones en seis semanas</h2>
+    <p class="subtitulo">Menciones ponderadas por semana, semanas 41 a 46</p>
+    <div class="cuerpo">
+      <div class="evidencia">
+        <div class="grafico" data-receta="linea"></div>
+        <ul class="llamadas">
+          <li data-paso="1"><b>×7,8</b>MCP pasó de 40 a 311 menciones</li>
+          <li data-paso="2"><b>Agentes</b>crece de forma sostenida; RAG se mantiene plano</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie"><span class="fuente">Fuente: arXiv, Hacker News y GitHub (2026-10-11 a 2026-11-14); radar tecnológico. Datos de ejemplo.</span><span class="pagina"></span></div>
+  </section>
+
+  <section class="lamina claro" data-theme="light" data-tipo="tabla" data-seccion="Hallazgos">
+    <h2 class="titulo-accion">Las cinco entidades principales crecen, y MCP lo hace <em>al doble de ritmo</em> que Agentes</h2>
+    <p class="subtitulo">Menciones y cambio semanal por entidad, semana 46</p>
+    <div class="cuerpo tabla-lamina">
+      <div class="evidencia">
+        <div class="grafico" data-receta="tabla" style="min-height:0"></div>
+        <ul class="llamadas">
+          <li data-paso="1"><b>×2,1</b>el ritmo de MCP frente al de Agentes</li>
+          <li data-paso="2"><b>5 de 5</b>entidades crecen esta semana</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie"><span class="fuente">Fuente: arXiv, Hacker News y GitHub (2026-11-08 a 2026-11-14); radar tecnológico. Datos de ejemplo.</span><span class="pagina"></span></div>
+  </section>
+
+  <section class="lamina cifra oscuro dark" data-tipo="cifra" data-seccion="Hallazgos">
+    <div class="numero-grande" data-hasta="39" data-prefijo="+" data-sufijo=" %">+39 %</div>
+    <h2>MCP crece 39 % en una semana, de 224 a 311 menciones</h2>
+    <div class="pie"><span class="fuente">Fuente: arXiv, Hacker News y GitHub (semanas 45 y 46); radar tecnológico. Datos de ejemplo.</span><span class="pagina"></span></div>
+  </section>
+
+  <section class="lamina claro" data-theme="light" data-tipo="dos-columnas" data-seccion="Hallazgos">
+    <h2 class="titulo-accion">Hacker News y GitHub aportan <em>casi nueve de cada diez</em> menciones de MCP</h2>
+    <p class="subtitulo">Procedencia de las 311 menciones de MCP, semana 46</p>
+    <div class="cuerpo">
+      <div class="columnas">
+        <div><h3>Proporción</h3><div class="grafico" data-receta="unidades" data-datos='{"total":100,"destacadas":87,"ancho":20,"frase":"87 de cada 100 menciones de MCP vienen de Hacker News y GitHub"}' style="min-height:0"></div></div>
+        <div><h3>Por fuente</h3><div class="grafico" data-receta="barras-horizontales" data-datos='{"categorias":["Hacker News","GitHub","arXiv"],"valores":[150,121,40],"resaltar":[0,1]}'></div></div>
+      </div>
+    </div>
+    <div class="pie"><span class="fuente">Fuente: arXiv, Hacker News y GitHub (2026-11-08 a 2026-11-14); radar tecnológico. Datos de ejemplo.</span><span class="pagina"></span></div>
+  </section>
+
+  <section class="lamina separador oscuro dark solido" data-tipo="separador" data-seccion="Propuesta">
+    <div class="numero">02</div>
+    <h2>Qué proponemos</h2>
+  </section>
+
+  <section class="lamina claro" data-theme="light" data-tipo="recomendaciones" data-seccion="Propuesta">
+    <h2 class="titulo-accion">Proponemos <em>profundizar en MCP ahora</em> y revisar la taxonomía cada mes</h2>
+    <p class="subtitulo">Tres acciones, en orden de prioridad</p>
+    <div class="cuerpo">
+      <ol class="lista-numerada sin-ref">
+        <li data-paso="1"><span><b>Profundizar</b> en MCP con una investigación de dos rondas antes de que se estabilice</span></li>
+        <li data-paso="2"><span><b>Mantener</b> el radar semanal y aprobar los candidatos nuevos de entidades cada mes</span></li>
+        <li data-paso="3"><span><b>Medir</b> la utilidad del resumen con la marca de útil o no útil de cada elemento</span></li>
+      </ol>
+    </div>
+    <div class="pie"><span class="fuente"></span><span class="pagina"></span></div>
+  </section>
+
+  <section class="lamina cierre oscuro dark fondo-aurora" data-tipo="cierre">
+    <div class="kicker">Decisión que pedimos</div>
+    <h2>¿Profundizamos en MCP esta semana?</h2>
+    <p class="subtitulo">Con tu visto bueno, la primera ronda estaría lista en cinco días</p>
+  </section>
+
+  <section class="lamina claro apendice" data-theme="light" data-tipo="apendice" data-seccion="Apéndice">
+    <div class="etiqueta-apendice">Apéndice</div>
+    <h2 class="titulo-accion">El radar mide menciones, no importancia: tres límites del método</h2>
+    <div class="cuerpo">
+      <ul class="lista-numerada sin-ref">
+        <li><span>Una entidad muy discutida puede ser poco usada.</span></li>
+        <li><span>Con seis semanas de historia, los estados de tendencia aún no tienen línea base.</span></li>
+        <li><span>Las fuentes en inglés pesan más que las demás.</span></li>
+      </ul>
+    </div>
+    <div class="pie"><span class="fuente">Fuente: documento de diseño del radar tecnológico (RFC-012). Datos de ejemplo.</span><span class="pagina"></span></div>
+  </section>
+
+  <section class="lamina claro apendice" data-theme="light" data-tipo="apendice" data-seccion="Apéndice">
+    <div class="etiqueta-apendice">Apéndice</div>
+    <h2 class="titulo-accion">De 3.336 elementos recogidos, solo 60 llegan al resumen semanal</h2>
+    <p class="subtitulo">Etapas del filtrado, semana 46</p>
+    <div class="cuerpo"><div class="grafico" data-receta="embudo"></div></div>
+    <div class="pie"><span class="fuente">Fuente: radar tecnológico, semana 46. Datos de ejemplo.</span><span class="pagina"></span></div>
+  </section>
+
+</main>
+
+<script data-echarts src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="../../dist/marca-graficos.js"></script>
+<script src="../graficos/recetas.js"></script>
+<script src="motor.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+{
+  "color": [
+    "#2a5dfa",
+    "#ffbc36",
+    "#4eccd3",
+    "#d13d91",
+    "#bd7fe8",
+    "#137738",
+    "#d24c49",
+    "#53be70"
+  ],
+  "backgroundColor": "transparent",
+  "textStyle": {
+    "fontFamily": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Variable\", system-ui, sans-serif",
+    "color": "#b2bbcd",
+    "fontSize": 12.8
+  },
+  "title": {
+    "textStyle": {
+      "fontFamily": "\"Bricolage Grotesque\", \"Bricolage Grotesque Variable\", system-ui, sans-serif",
+      "fontWeight": 800,
+      "color": "#eff5ff",
+      "fontSize": 20.0
+    },
+    "subtextStyle": {
+      "color": "#b2bbcd",
+      "fontFamily": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Variable\", system-ui, sans-serif"
+    }
+  },
+  "legend": {
+    "textStyle": {
+      "color": "#b2bbcd"
+    }
+  },
+  "tooltip": {
+    "backgroundColor": "#1a2438",
+    "borderColor": "#7d8699",
+    "borderWidth": 1,
+    "textStyle": {
+      "color": "#eff5ff",
+      "fontFamily": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Variable\", system-ui, sans-serif"
+    },
+    "extraCssText": "box-shadow:none;"
+  },
+  "line": {
+    "lineStyle": {
+      "width": 3
+    },
+    "symbol": "circle",
+    "symbolSize": 6,
+    "smooth": false
+  },
+  "visualMap": {
+    "color": [
+      "#041783",
+      "#1842d2",
+      "#487bff",
+      "#6e9aff",
+      "#99baff",
+      "#c0d4ff",
+      "#dde8ff"
+    ]
+  },
+  "animation": true,
+  "animationDuration": 900,
+  "animationDurationUpdate": 300,
+  "animationEasing": "quarticOut",
+  "categoryAxis": {
+    "axisLine": {
+      "show": true,
+      "lineStyle": {
+        "color": "#262e3d"
+      }
+    },
+    "axisTick": {
+      "show": false
+    },
+    "axisLabel": {
+      "color": "#b2bbcd"
+    },
+    "splitLine": {
+      "show": false,
+      "lineStyle": {
+        "color": "#262e3d"
+      }
+    },
+    "nameTextStyle": {
+      "color": "#b2bbcd"
+    }
+  },
+  "valueAxis": {
+    "axisLine": {
+      "show": true,
+      "lineStyle": {
+        "color": "#262e3d"
+      }
+    },
+    "axisTick": {
+      "show": false
+    },
+    "axisLabel": {
+      "color": "#b2bbcd"
+    },
+    "splitLine": {
+      "show": true,
+      "lineStyle": {
+        "color": "#262e3d"
+      }
+    },
+    "nameTextStyle": {
+      "color": "#b2bbcd"
+    }
+  },
+  "logAxis": {
+    "axisLine": {
+      "show": true,
+      "lineStyle": {
+        "color": "#262e3d"
+      }
+    },
+    "axisTick": {
+      "show": false
+    },
+    "axisLabel": {
+      "color": "#b2bbcd"
+    },
+    "splitLine": {
+      "show": true,
+      "lineStyle": {
+        "color": "#262e3d"
+      }
+    },
+    "nameTextStyle": {
+      "color": "#b2bbcd"
+    }
+  },
+  "timeAxis": {
+    "axisLine": {
+      "show": true,
+      "lineStyle": {
+        "color": "#262e3d"
+      }
+    },
+    "axisTick": {
+      "show": false
+    },
+    "axisLabel": {
+      "color": "#b2bbcd"
+    },
+    "splitLine": {
+      "show": true,
+      "lineStyle": {
+        "color": "#262e3d"
+      }
+    },
+    "nameTextStyle": {
+      "color": "#b2bbcd"
+    }
+  }
+}
